@@ -2,14 +2,14 @@
 "use strict";
 
 const PAGE_TITLES = {
-  executive: "Executive Tower",
+  executive: "Overview",
   orders: "Order Explorer",
-  "delivery-risk": "Delivery Risk AI",
-  explainability: "Explainable SHAP",
-  "profit-leakage": "Profit Leakage",
-  forecasting: "Demand Forecast",
+  "delivery-risk": "Delivery Risk",
+  explainability: "Explainability",
+  "profit-leakage": "Profitability",
+  forecasting: "Forecasting",
   regional: "Regional Network",
-  copilot: "AI Copilot",
+  copilot: "Assistant",
   recommendations: "Recommendations",
 };
 
@@ -484,7 +484,7 @@ async function loadDeliveryRisk() {
 
   const abl = meta.sla_ablation_test;
   document.getElementById("ablation-callout").innerHTML =
-    `<strong>SLA Ablation Proof (Zero-Leakage Scientific Check):</strong> Removing <code>shipping_mode</code>, <code>days_for_shipment_scheduled</code>, and <code>is_priority_shipping</code> drops test ROC-AUC from <strong>${tm.roc_auc.toFixed(4)}</strong> to <strong>${abl.metrics.roc_auc.toFixed(4)}</strong> (PR-AUC ${abl.metrics.pr_auc.toFixed(4)}). ${esc(abl.interpretation)}`;
+    `<strong>Ablation Check:</strong> Removing <code>shipping_mode</code>, <code>days_for_shipment_scheduled</code>, and <code>is_priority_shipping</code> reduces test ROC-AUC from <strong>${tm.roc_auc.toFixed(4)}</strong> to <strong>${abl.metrics.roc_auc.toFixed(4)}</strong> (PR-AUC ${abl.metrics.pr_auc.toFixed(4)}). ${esc(abl.interpretation)}`;
 }
 
 async function handlePredictSubmit(e) {
@@ -785,7 +785,7 @@ async function loadProfitability() {
 
   const st = data.statistical_tests;
   document.getElementById("prof-stat-banner").innerHTML =
-    `<strong>Statistical Causality Check (Honest Data Evidence):</strong> Pearson <code>r</code> (Late vs. Profit) = <strong>${st.pearson_r_late_vs_profit}</strong> (p=${st.pearson_p_late_vs_profit}) · Welch t-test Late (<strong>${fmtMoney(st.mean_profit_late)}</strong>) vs. On-Time (<strong>${fmtMoney(st.mean_profit_ontime)}</strong>), p=${st.late_vs_ontime_profit_p_value} · Discount vs. Loss <code>r</code> = <strong>${st.pearson_r_discount_vs_loss_flag}</strong>. ${esc(st.finding)}`;
+    `<strong>Correlation Check:</strong> Late delivery vs. profit <code>r = ${st.pearson_r_late_vs_profit}</code> (p=${st.pearson_p_late_vs_profit}) · Welch t-test mean profit Late <strong>${fmtMoney(st.mean_profit_late)}</strong> vs. On-Time <strong>${fmtMoney(st.mean_profit_ontime)}</strong> (p=${st.late_vs_ontime_profit_p_value}) · Discount vs. loss flag <code>r = ${st.pearson_r_discount_vs_loss_flag}</code>. ${esc(st.finding)}`;
 
   const th = chartTheme();
   const cats = data.category_profitability.slice(0, 12);

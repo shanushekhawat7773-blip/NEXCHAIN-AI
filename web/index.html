@@ -37,7 +37,7 @@
         <div class="nav-group-label">Overview</div>
         <button class="nav-item active" data-page="executive">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          <span>Executive Tower</span>
+          <span>Overview</span>
         </button>
         <button class="nav-item" data-page="orders">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
@@ -47,19 +47,19 @@
         <div class="nav-group-label">Intelligence</div>
         <button class="nav-item" data-page="delivery-risk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>Delivery Risk AI</span>
+          <span>Delivery Risk</span>
         </button>
         <button class="nav-item" data-page="explainability">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-          <span>Explainable SHAP</span>
+          <span>Explainability</span>
         </button>
         <button class="nav-item" data-page="profit-leakage">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-          <span>Profit Leakage</span>
+          <span>Profitability</span>
         </button>
         <button class="nav-item" data-page="forecasting">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16"/><path d="M4 15l4-4 4 3 4-7 4 4"/></svg>
-          <span>Demand Forecast</span>
+          <span>Forecasting</span>
         </button>
         <button class="nav-item" data-page="regional">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
@@ -69,7 +69,7 @@
         <div class="nav-group-label">Decisions</div>
         <button class="nav-item" data-page="copilot">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>AI Copilot</span>
+          <span>Assistant</span>
         </button>
         <button class="nav-item" data-page="recommendations">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
@@ -96,9 +96,9 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           </button>
           <div class="breadcrumb">
-            <span class="bc-root">NEXCHAIN</span>
+            <span class="bc-root">Nexchain</span>
             <span class="bc-sep">/</span>
-            <span id="page-breadcrumb" class="bc-current">Executive Tower</span>
+            <span id="page-breadcrumb" class="bc-current">Overview</span>
           </div>
         </div>
         <div class="topbar-right">
@@ -117,7 +117,7 @@
           </button>
           <button id="quick-copilot-btn" class="btn btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>Ask Copilot</span>
+            <span>Assistant</span>
           </button>
         </div>
       </header>
@@ -125,20 +125,17 @@
       <main id="main-content" class="main-content">
         <div id="global-error" class="alert alert-danger hidden" role="alert"></div>
 
-        <!-- VIEW 1: EXECUTIVE CONTROL TOWER -->
+        <!-- VIEW 1: OVERVIEW -->
         <section id="view-executive" class="page-view active">
-          <div class="hero-band">
-            <div class="hero-grid-bg" aria-hidden="true"></div>
-            <div class="hero-inner">
-              <div>
-                <div class="eyebrow">SUPPLY CHAIN CONTROL TOWER · VERIFIED DATACO LAYER</div>
-                <h1>Executive Intelligence</h1>
-                <p>Real-time KPIs across delivery reliability, shipping SLA performance, revenue velocity, and order-level profitability — zero fabricated metrics.</p>
-              </div>
-              <div class="hero-chips">
-                <div class="hero-chip"><span class="hc-k">ML Champion</span><span class="hc-v">XGBoost · 0.786 AUC</span></div>
-                <div class="hero-chip"><span class="hc-k">Forecast WAPE</span><span class="hc-v">5.12% Pre-Shift</span></div>
-              </div>
+          <div class="page-head page-head-clean">
+            <div>
+              <h1>Supply Chain Overview</h1>
+              <p>Delivery reliability, shipping SLA performance, revenue, and order-level profitability across DataCo Global (2015–2018).</p>
+            </div>
+            <div class="head-meta">
+              <span class="meta-stat">XGBoost AUC <strong>0.786</strong></span>
+              <span class="meta-sep"></span>
+              <span class="meta-stat">Forecast WAPE <strong>5.12%</strong></span>
             </div>
           </div>
 
@@ -167,21 +164,21 @@
           <div id="exec-kpi-grid" class="kpi-grid cols-6"></div>
 
           <div class="callout callout-info">
-            <strong>Data Integrity Spotlight:</strong> <code>CANCELED</code> and <code>SUSPECTED_FRAUD</code> orders (7,754 items) carry <code>Late_delivery_risk = 0</code> in the raw CSV, so operational SLA KPIs separate <strong>Active Late Rate (57.29%)</strong> from the all-rows raw rate (54.83%). Monthly volume drops sharply after <strong>Sep 2017</strong> due to a catalog assortment shift.
+            <strong>Methodology:</strong> <code>CANCELED</code> and <code>SUSPECTED_FRAUD</code> orders (7,754 items) are flagged <code>Late_delivery_risk = 0</code> in the source CSV. Active Late Rate (57.29%) excludes them; raw all-rows rate is 54.83%. Order volume drops after Sep 2017 following a catalog transition.
           </div>
 
           <div class="grid-2-wide">
             <div class="card chart-card">
               <div class="card-head">
-                <h3>Monthly Net Revenue &amp; Profit Trend</h3>
-                <span class="tag">37 Months · SQL View</span>
+                <h3>Monthly Revenue &amp; Profit</h3>
+                <span class="subtle-meta">37 months</span>
               </div>
               <div class="chart-wrap"><canvas id="chart-monthly-rev"></canvas></div>
             </div>
             <div class="card chart-card">
               <div class="card-head">
-                <h3>Active Late Delivery Rate (%)</h3>
-                <span class="tag tag-amber">Non-Canceled</span>
+                <h3>Active Late Rate (%)</h3>
+                <span class="subtle-meta">Non-canceled</span>
               </div>
               <div class="chart-wrap"><canvas id="chart-monthly-late"></canvas></div>
             </div>
@@ -190,15 +187,15 @@
           <div class="grid-2">
             <div class="card chart-card">
               <div class="card-head">
-                <h3>Active Late Rate by Shipping Mode</h3>
-                <span class="tag tag-rose">SLA Mismatch</span>
+                <h3>Late Rate by Shipping Mode</h3>
+                <span class="subtle-meta">Active orders</span>
               </div>
               <div class="chart-wrap"><canvas id="chart-exec-mode"></canvas></div>
             </div>
             <div class="card chart-card">
               <div class="card-head">
-                <h3>Delivery Status Mix (All Items)</h3>
-                <span class="tag">180,519 rows</span>
+                <h3>Delivery Status Breakdown</h3>
+                <span class="subtle-meta">180,519 items</span>
               </div>
               <div class="chart-wrap"><canvas id="chart-exec-status"></canvas></div>
             </div>
@@ -216,13 +213,12 @@
           </div>
         </section>
 
-        <!-- VIEW 2: AI DELIVERY RISK PREDICTION -->
+        <!-- VIEW 2: DELIVERY RISK -->
         <section id="view-delivery-risk" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">CHRONOLOGICAL ML PIPELINE · ZERO LEAKAGE</div>
-              <h2>AI Delivery Risk Prediction</h2>
-              <p>Score an incoming order at checkout time and benchmark all four classification pipelines on 23,287 unseen future orders.</p>
+              <h2>Delivery Risk Model</h2>
+              <p>Score an incoming order at checkout time and compare models trained chronologically on 149,478 prior records, tested on 23,287 future orders.</p>
             </div>
           </div>
 
@@ -231,8 +227,8 @@
           <div class="grid-2-wide">
             <div class="card">
               <div class="card-head">
-                <h3>Live Order Risk Scorer</h3>
-                <span class="tag tag-teal">XGBoost + Local SHAP</span>
+                <h3>Order Risk Estimator</h3>
+                <span class="subtle-meta">XGBoost · SHAP</span>
               </div>
               <form id="predict-form" class="form-grid">
                 <div class="form-field"><label for="p-mode">Shipping Mode</label><select id="p-mode" required></select></div>
@@ -258,8 +254,8 @@
 
             <div class="card" id="predict-result-card">
               <div class="card-head">
-                <h3>Prediction Output &amp; Local SHAP</h3>
-                <span id="pred-tier-badge" class="badge badge-neutral">Awaiting Input</span>
+                <h3>Risk Score &amp; Drivers</h3>
+                <span id="pred-tier-badge" class="badge badge-neutral">Ready</span>
               </div>
               <div class="gauge-row">
                 <div class="radial-gauge">
@@ -298,36 +294,34 @@
           <div class="callout callout-amber" id="ablation-callout"></div>
         </section>
 
-        <!-- VIEW 3: EXPLAINABLE AI (SHAP) -->
+        <!-- VIEW 3: EXPLAINABILITY -->
         <section id="view-explainability" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">MODEL TRANSPARENCY · TREEEXPLAINER</div>
-              <h2>Explainable AI (SHAP)</h2>
-              <p>Global feature importance share, directional log-odds impacts, and shipping-mode calibration diagnostics.</p>
+              <h2>Model Explainability</h2>
+              <p>Global SHAP feature importance, directional log-odds impact, and calibration diagnostics by shipping mode.</p>
             </div>
           </div>
           <div id="shap-kpi-grid" class="kpi-grid cols-4"></div>
           <div class="callout callout-amber">
-            <strong>Methodological Caveat:</strong> SHAP values measure statistical association with the model's log-odds predictions, not proven real-world causation.
+            <strong>Note:</strong> SHAP values measure statistical association with model log-odds outputs, not causal effects.
           </div>
           <div class="grid-2">
-            <div class="card chart-card"><div class="card-head"><h3>Grouped Business Attribute Share (%)</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-grouped"></canvas></div></div>
-            <div class="card chart-card"><div class="card-head"><h3>Directional Impact (Mean Signed SHAP)</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-signed"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Feature Group Share (%)</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-grouped"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Mean Signed SHAP Impact</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-signed"></canvas></div></div>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Observed vs. Predicted Late Rate by Shipping Mode (Test Set)</h3><span class="tag tag-teal">Well-Calibrated</span></div>
+            <div class="card-head"><h3>Observed vs. Predicted Late Rate (Test Set)</h3><span class="subtle-meta">By shipping mode</span></div>
             <div class="table-wrap"><table id="shap-diag-table" class="data-table"></table></div>
           </div>
         </section>
 
-        <!-- VIEW 4: PROFIT LEAKAGE INTELLIGENCE -->
+        <!-- VIEW 4: PROFIT LEAKAGE -->
         <section id="view-profit-leakage" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">FINANCIAL DIAGNOSTICS &amp; STATISTICAL CHECKS</div>
-              <h2>Profit Leakage Intelligence</h2>
-              <p>Order-level P&amp;L analysis, transparent Leakage Score rankings, non-causal validation, and clearly labeled improvement scenarios.</p>
+              <h2>Profitability &amp; Leakage</h2>
+              <p>Order-level P&amp;L diagnostics, category leakage ranking, statistical checks, and margin recovery scenarios.</p>
             </div>
           </div>
           <div id="prof-kpi-grid" class="kpi-grid cols-5"></div>
@@ -357,9 +351,8 @@
         <section id="view-forecasting" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">TIME-SERIES VALIDATION · ETS, SARIMA, MA, SNAIVE</div>
-              <h2>Demand Forecasting Engine</h2>
-              <p>Monthly unit demand forecasts with 80% prediction intervals and explicit governance over the Oct 2017 catalog shift.</p>
+              <h2>Demand Forecasting</h2>
+              <p>Monthly unit demand forecasts with 80% prediction intervals evaluated across seasonal naive, moving average, ETS, and SARIMA baselines.</p>
             </div>
             <div class="segmented" role="tablist">
               <button class="seg-btn active" data-regime="stable">Pre-Oct 2017 Stable</button>
@@ -369,7 +362,7 @@
           <div id="fc-kpi-grid" class="kpi-grid cols-4"></div>
           <div class="callout callout-amber" id="fc-regime-note"></div>
           <div class="grid-2-wide">
-            <div class="card chart-card"><div class="card-head"><h3 id="fc-global-title">Global Monthly Demand &amp; 6-Month Forecast</h3><span class="tag">80% Interval</span></div><div class="chart-wrap tall"><canvas id="chart-fc-global"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3 id="fc-global-title">Global Monthly Demand &amp; 6-Month Forecast</h3><span class="subtle-meta">80% interval</span></div><div class="chart-wrap tall"><canvas id="chart-fc-global"></canvas></div></div>
             <div class="card"><div class="card-head"><h3>Model Backtest Leaderboard</h3></div><div class="table-wrap"><table id="fc-global-table" class="data-table"></table></div></div>
           </div>
           <div class="grid-2-wide">
@@ -382,16 +375,16 @@
               <p id="fc-cat-note" class="muted small mt-8"></p>
             </div>
             <div class="card chart-card">
-              <div class="card-head"><h3>Monthly Seasonality Index</h3><span class="tag">1.0 = Avg</span></div>
+              <div class="card-head"><h3>Monthly Seasonality Index</h3><span class="subtle-meta">1.0 = avg</span></div>
               <div class="chart-wrap"><canvas id="chart-fc-season"></canvas></div>
             </div>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Eligible Categories Summary (≥24 Months)</h3></div>
+            <div class="card-head"><h3>Eligible Categories (≥24 Months)</h3></div>
             <div class="table-wrap"><table id="fc-cat-table" class="data-table"></table></div>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Excluded Short-History Categories (&lt;24 Months)</h3><span class="tag tag-rose">Not Extrapolated</span></div>
+            <div class="card-head"><h3>Excluded Short-History Categories (&lt;24 Months)</h3><span class="subtle-meta">Insufficient history</span></div>
             <div id="fc-excluded-chips" class="chip-wrap"></div>
           </div>
         </section>
@@ -400,33 +393,31 @@
         <section id="view-regional" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">GLOBAL FOOTPRINT · 164 VERIFIED ISO-3 COUNTRIES</div>
-              <h2>Regional Supply Chain Intelligence</h2>
-              <p>Market-level performance, 23-region risk-vs-margin quadrant, and Region × Shipping Mode delay matrix.</p>
+              <h2>Regional Network</h2>
+              <p>Performance across 5 markets, 23 regions, and 164 ISO-3 normalized destination countries.</p>
             </div>
           </div>
           <div class="callout callout-info" id="reg-caveat"></div>
           <div id="reg-market-kpis" class="kpi-grid cols-5"></div>
           <div class="grid-2">
-            <div class="card chart-card"><div class="card-head"><h3>23-Region Late Rate vs. Profit Margin Quadrant</h3></div><div class="chart-wrap tall"><canvas id="chart-reg-quad"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Late Rate vs. Profit Margin by Region</h3></div><div class="chart-wrap tall"><canvas id="chart-reg-quad"></canvas></div></div>
             <div class="card">
-              <div class="card-head"><h3>Late Rate Heatmap: Region × Shipping Mode</h3><span class="tag">Active %</span></div>
+              <div class="card-head"><h3>Late Rate Matrix: Region × Mode</h3><span class="subtle-meta">Active %</span></div>
               <div id="reg-heatmap" class="heatmap-wrap"></div>
             </div>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Top Global Destination Countries (Normalized ISO-3)</h3></div>
+            <div class="card-head"><h3>Top Destination Countries</h3><span class="subtle-meta">ISO-3 mapped</span></div>
             <div class="table-wrap"><table id="reg-countries-table" class="data-table"></table></div>
           </div>
         </section>
 
-        <!-- VIEW 7: AI SUPPLY CHAIN COPILOT -->
+        <!-- VIEW 7: ANALYTICS ASSISTANT -->
         <section id="view-copilot" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">SAFE GROUNDED ASSISTANT · ZERO ARBITRARY SQL</div>
-              <h2>AI Supply Chain Copilot</h2>
-              <p>Ask business questions backed strictly by validated SQL views and ML artifacts — works offline with zero API keys required.</p>
+              <h2>Analytics Assistant</h2>
+              <p>Natural-language queries routed strictly to validated SQL views and saved model artifacts. Works offline with no API key required.</p>
             </div>
           </div>
           <div class="card copilot-shell">
@@ -440,9 +431,8 @@
             </div>
             <div id="copilot-messages" class="chat-feed">
               <div class="chat-empty">
-                <div class="ce-icon">◈</div>
-                <h3>NEXCHAIN Grounded Copilot Ready</h3>
-                <p>Select any executive prompt above or type a question below. Every answer cites the exact SQL views or ML artifacts queried.</p>
+                <h3>Ask a supply chain question</h3>
+                <p>Select a prompt above or enter a question below. Responses cite the underlying SQL view or model artifact.</p>
               </div>
             </div>
             <form id="copilot-form" class="chat-composer">
@@ -456,9 +446,8 @@
         <section id="view-orders" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">OPERATIONAL LEDGER · 65,752 UNIQUE ORDERS</div>
-              <h2>Order-Level P&amp;L Explorer</h2>
-              <p>Search, filter, sort, and export paginated order records directly from the <code>vw_order_level_profit_loss</code> SQL view.</p>
+              <h2>Order Explorer</h2>
+              <p>Search, filter, sort, and export paginated order-level P&amp;L records across all 65,752 unique orders.</p>
             </div>
             <button id="ord-export-btn" class="btn btn-primary btn-sm">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -508,13 +497,12 @@
           </div>
         </section>
 
-        <!-- VIEW 8: BUSINESS RECOMMENDATIONS -->
+        <!-- VIEW 8: RECOMMENDATIONS -->
         <section id="view-recommendations" class="page-view">
           <div class="page-head">
             <div>
-              <div class="eyebrow">EVIDENCE-BACKED ACTION ENGINE</div>
-              <h2>Business Recommendations</h2>
-              <p>Prioritized supply chain interventions tied directly to verified DataCo metrics and explicit confidence caveats.</p>
+              <h2>Recommendations</h2>
+              <p>Prioritized operational actions supported by observed DataCo metrics and explicit evidence caveats.</p>
             </div>
             <div class="segmented" id="rec-filter-seg">
               <button class="seg-btn active" data-prio="ALL">All</button>

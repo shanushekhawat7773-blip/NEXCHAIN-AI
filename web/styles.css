@@ -326,6 +326,36 @@ html, body {
 .hc-k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: #94A3B8; }
 .hc-v { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; margin-top: 2px; }
 
+.page-head-clean {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.page-head-clean h1 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+.head-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+.head-meta strong { color: var(--text); font-weight: 600; }
+.meta-sep { width: 1px; height: 14px; background: var(--border-strong); }
+.subtle-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
 .page-head {
   display: flex;
   justify-content: space-between;

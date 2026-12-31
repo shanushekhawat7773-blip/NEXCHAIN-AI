@@ -1,8 +1,6 @@
-# NEXCHAIN AI — Predictive Supply Chain Intelligence Platform
+# NEXCHAIN AI
 
-**Enterprise-grade supply chain analytics, leakage-free delivery risk forecasting, profit leakage intelligence, time-series demand forecasting, SHAP explainability, FastAPI backend, Power BI exports, and safe AI Supply Chain Copilot.**
-
-Built end-to-end on the verified **DataCo Smart Supply Chain** dataset (**180,519 order line items · 65,752 unique orders · Jan 2015 – Jan 2018**).
+Supply chain analytics, delivery risk modeling, demand forecasting, and order-level profitability analysis built on the **DataCo Smart Supply Chain** dataset (**180,519 line items · 65,752 unique orders · Jan 2015 – Jan 2018**).
 
 ---
 
@@ -82,14 +80,13 @@ python scripts/export_powerbi.py
 python -m pytest -v
 ```
 
-### Launch Services
+### Run Locally
 
 ```bash
-# Start FastAPI + Ultra-Fast Aesthetic Web Control Tower (http://127.0.0.1:8000/)
-# Swagger API docs at http://127.0.0.1:8000/docs
+# FastAPI + Web App (http://127.0.0.1:8000/ | OpenAPI docs: http://127.0.0.1:8000/docs)
 uvicorn api.main:app --host 127.0.0.1 --port 8000
 
-# Optional: Start Streamlit Dashboard (http://localhost:8501)
+# Optional Streamlit interface (http://localhost:8501)
 streamlit run app/main.py
 ```
 
@@ -101,9 +98,9 @@ docker compose up --build
 
 ---
 
-## 9 Interactive Application Views (`http://127.0.0.1:8000/`)
+## Application Views (`http://127.0.0.1:8000/`)
 
-Custom **Nexchain AI** Swiss-minimalist brand identity ([`web/logo.svg`](web/logo.svg)), Daylight & Midnight theme toggle, **`Ctrl+K` Command Palette**, Print/PDF Executive Brief, and fast zero-build Chart.js frontend served directly by FastAPI (plus optional Streamlit mirror at `app/main.py`):
+Served directly by FastAPI using vanilla ES2022, custom CSS (light/dark themes), Chart.js 4.4, and [`web/logo.svg`](web/logo.svg) with `Ctrl+K` command navigation and print-ready PDF styles:
 
 1. **Executive Control Tower** — Dynamic KPIs with micro-progress bars & cross-filters (region, mode, category, segment).
 2. **Order-Level P&L Explorer** — Fast search, filter (`Loss-Making` / `Late Item`), sort, and pagination across all 65,752 orders with formula-injection-safe CSV export.

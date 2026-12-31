@@ -50,11 +50,11 @@ with st.sidebar:
     st.markdown(
         """
         <div style="padding: 6px 4px 14px 4px;">
-            <div style="font-size: 1.35rem; font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF;">
-                ◈ NEXCHAIN AI
+            <div style="font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF;">
+                Nexchain <span style="font-size:0.72rem; color:#93C5FD; font-weight:600;">AI</span>
             </div>
             <div style="font-size: 0.76rem; color: #94A3B8; margin-top: 2px;">
-                Predictive Supply Chain Intelligence
+                Logistics Intelligence
             </div>
         </div>
         """,
