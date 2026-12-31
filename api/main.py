@@ -147,7 +147,7 @@ def health_check() -> dict[str, str | bool]:
     try:
         engine = get_engine()
         with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
+            conn.execute(text("SELECT 1 FROM fact_order_items LIMIT 1"))
         db_ok = True
     except Exception as exc:
         logger.warning("Health check DB ping failed: %s", exc)
