@@ -45,11 +45,11 @@ def test_oversized_body_rejected_413() -> None:
 def test_api_key_enforcement_when_configured() -> None:
     secured = replace(api_routes.settings, api_key="super-secret-test-key")
     with patch.object(api_routes, "settings", secured):
-        r_missing = client.get("/api/v1/kpis")
+        r_missing = client.get("/api/v1/models/metadata")
         assert r_missing.status_code == 401
-        r_wrong = client.get("/api/v1/kpis", headers={"X-API-Key": "wrong-key"})
+        r_wrong = client.get("/api/v1/models/metadata", headers={"X-API-Key": "wrong-key"})
         assert r_wrong.status_code == 401
-        r_ok = client.get("/api/v1/kpis", headers={"X-API-Key": "super-secret-test-key"})
+        r_ok = client.get("/api/v1/models/metadata", headers={"X-API-Key": "super-secret-test-key"})
         assert r_ok.status_code == 200
 
 
@@ -57,7 +57,7 @@ def test_rate_limiter_enforces_429() -> None:
     api_main.reset_rate_limiter()
     limited = replace(api_main.settings, rate_limit_per_minute=3)
     with patch.object(api_main, "settings", limited):
-        codes = [client.get("/api/v1/kpis").status_code for _ in range(4)]
+        codes = [client.get("/api/v1/models/metadata").status_code for _ in range(4)]
     api_main.reset_rate_limiter()
     assert codes[:3] == [200, 200, 200]
     assert codes[3] == 429

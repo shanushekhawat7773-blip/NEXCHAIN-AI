@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.theme import inject_enterprise_css
-from app.views import (
+from app.theme import inject_enterprise_css  # noqa: E402
+from app.views import (  # noqa: E402
     copilot,
     delivery_risk,
     executive,
@@ -22,7 +22,7 @@ from app.views import (
     recommendations,
     regional,
 )
-from src.logger import get_logger
+from src.logger import get_logger  # noqa: E402
 
 logger = get_logger(__name__)
 
