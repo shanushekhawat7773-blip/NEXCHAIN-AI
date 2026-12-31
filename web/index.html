@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXCHAIN AI — Predictive Supply Chain Intelligence</title>
+  <meta name="description" content="Enterprise supply chain intelligence, delivery risk forecasting, profit leakage analytics, and explainable AI platform." />
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+    <!-- Obsidian Navigation Rail -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-lockup">
+        <img src="/static/logo.svg" width="36" height="36" alt="Nexchain" class="brand-logo-img" />
+        <div class="brand-text">
+          <div class="brand-name">Nexchain<span class="brand-tag">AI</span></div>
+          <div class="brand-sub">Logistics Intelligence</div>
+        </div>
+      </div>
+
+      <div class="status-pill" id="system-status-pill">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+
+      <nav class="nav-groups">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-page="executive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Executive Tower</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Order Explorer</span>
+        </button>
+
+        <div class="nav-group-label">Intelligence</div>
+        <button class="nav-item" data-page="delivery-risk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Delivery Risk AI</span>
+        </button>
+        <button class="nav-item" data-page="explainability">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+          <span>Explainable SHAP</span>
+        </button>
+        <button class="nav-item" data-page="profit-leakage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          <span>Profit Leakage</span>
+        </button>
+        <button class="nav-item" data-page="forecasting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16"/><path d="M4 15l4-4 4 3 4-7 4 4"/></svg>
+          <span>Demand Forecast</span>
+        </button>
+        <button class="nav-item" data-page="regional">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+          <span>Regional Network</span>
+        </button>
+
+        <div class="nav-group-label">Decisions</div>
+        <button class="nav-item" data-page="copilot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Copilot</span>
+        </button>
+        <button class="nav-item" data-page="recommendations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span>Recommendations</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-title">DataCo Global Dataset</div>
+        <div class="sf-meta">180,519 items · 65,752 orders<br/>Jan 2015 – Jan 2018</div>
+        <div class="sf-links">
+          <a href="/docs" target="_blank" rel="noopener">API Docs ↗</a>
+          <span>·</span>
+          <a href="/health" target="_blank" rel="noopener">Health</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="bc-root">NEXCHAIN</span>
+            <span class="bc-sep">/</span>
+            <span id="page-breadcrumb" class="bc-current">Executive Tower</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="cmd-label">Search or jump...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div id="latency-badge" class="latency-badge" title="Last API response time">— ms</div>
+          <button id="print-brief-btn" class="icon-btn" title="Print / Save Executive PDF Brief" aria-label="Print Brief">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button id="theme-toggle" class="icon-btn" title="Toggle Midnight / Daylight Theme" aria-label="Toggle Theme">
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button id="quick-copilot-btn" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask Copilot</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <div id="global-error" class="alert alert-danger hidden" role="alert"></div>
+
+        <!-- VIEW 1: EXECUTIVE CONTROL TOWER -->
+        <section id="view-executive" class="page-view active">
+          <div class="hero-band">
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="hero-inner">
+              <div>
+                <div class="eyebrow">SUPPLY CHAIN CONTROL TOWER · VERIFIED DATACO LAYER</div>
+                <h1>Executive Intelligence</h1>
+                <p>Real-time KPIs across delivery reliability, shipping SLA performance, revenue velocity, and order-level profitability — zero fabricated metrics.</p>
+              </div>
+              <div class="hero-chips">
+                <div class="hero-chip"><span class="hc-k">ML Champion</span><span class="hc-v">XGBoost · 0.786 AUC</span></div>
+                <div class="hero-chip"><span class="hc-k">Forecast WAPE</span><span class="hc-v">5.12% Pre-Shift</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-bar card">
+            <div class="filter-item">
+              <label for="f-region">Region</label>
+              <select id="f-region"><option value="">All Regions (23)</option></select>
+            </div>
+            <div class="filter-item">
+              <label for="f-mode">Shipping Mode</label>
+              <select id="f-mode"><option value="">All Modes (4)</option></select>
+            </div>
+            <div class="filter-item">
+              <label for="f-category">Category</label>
+              <select id="f-category"><option value="">All Categories (50)</option></select>
+            </div>
+            <div class="filter-item">
+              <label for="f-segment">Segment</label>
+              <select id="f-segment"><option value="">All Segments (3)</option></select>
+            </div>
+            <div class="filter-actions">
+              <button id="f-reset" class="btn btn-ghost btn-sm">Reset Filters</button>
+            </div>
+          </div>
+
+          <div id="exec-kpi-grid" class="kpi-grid cols-6"></div>
+
+          <div class="callout callout-info">
+            <strong>Data Integrity Spotlight:</strong> <code>CANCELED</code> and <code>SUSPECTED_FRAUD</code> orders (7,754 items) carry <code>Late_delivery_risk = 0</code> in the raw CSV, so operational SLA KPIs separate <strong>Active Late Rate (57.29%)</strong> from the all-rows raw rate (54.83%). Monthly volume drops sharply after <strong>Sep 2017</strong> due to a catalog assortment shift.
+          </div>
+
+          <div class="grid-2-wide">
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Monthly Net Revenue &amp; Profit Trend</h3>
+                <span class="tag">37 Months · SQL View</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-monthly-rev"></canvas></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Active Late Delivery Rate (%)</h3>
+                <span class="tag tag-amber">Non-Canceled</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-monthly-late"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Active Late Rate by Shipping Mode</h3>
+                <span class="tag tag-rose">SLA Mismatch</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-exec-mode"></canvas></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Delivery Status Mix (All Items)</h3>
+                <span class="tag">180,519 rows</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-exec-status"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card chart-card">
+              <div class="card-head"><h3>Top 10 Regions by Active Late Rate</h3></div>
+              <div class="chart-wrap tall"><canvas id="chart-exec-regions"></canvas></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head"><h3>Top 10 Categories by Net Profit</h3></div>
+              <div class="chart-wrap tall"><canvas id="chart-exec-cats"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: AI DELIVERY RISK PREDICTION -->
+        <section id="view-delivery-risk" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">CHRONOLOGICAL ML PIPELINE · ZERO LEAKAGE</div>
+              <h2>AI Delivery Risk Prediction</h2>
+              <p>Score an incoming order at checkout time and benchmark all four classification pipelines on 23,287 unseen future orders.</p>
+            </div>
+          </div>
+
+          <div id="ml-kpi-grid" class="kpi-grid cols-5"></div>
+
+          <div class="grid-2-wide">
+            <div class="card">
+              <div class="card-head">
+                <h3>Live Order Risk Scorer</h3>
+                <span class="tag tag-teal">XGBoost + Local SHAP</span>
+              </div>
+              <form id="predict-form" class="form-grid">
+                <div class="form-field"><label for="p-mode">Shipping Mode</label><select id="p-mode" required></select></div>
+                <div class="form-field"><label for="p-market">Market</label><select id="p-market" required></select></div>
+                <div class="form-field"><label for="p-region">Order Region</label><select id="p-region" required></select></div>
+                <div class="form-field"><label for="p-segment">Segment</label><select id="p-segment" required></select></div>
+                <div class="form-field"><label for="p-payment">Payment Type</label><select id="p-payment" required></select></div>
+                <div class="form-field"><label for="p-dept">Department</label><select id="p-dept" required></select></div>
+                <div class="form-field"><label for="p-cat">Category</label><select id="p-cat" required></select></div>
+                <div class="form-field"><label for="p-country">Customer Country</label><select id="p-country" required></select></div>
+                <div class="form-field span-3"><label for="p-price">Unit Price ($)</label><input id="p-price" type="number" min="1" max="50000" step="0.01" value="199.99" required /></div>
+                <div class="form-field span-2"><label for="p-qty">Quantity</label><input id="p-qty" type="number" min="1" max="100" value="1" required /></div>
+                <div class="form-field span-2"><label for="p-disc">Discount (%)</label><input id="p-disc" type="number" min="0" max="50" value="10" required /></div>
+                <div class="form-field span-5"><label for="p-date">Order Timestamp</label><input id="p-date" type="text" value="2017-10-15 14:00:00" required /></div>
+                <div class="form-submit-row">
+                  <button type="submit" id="predict-btn" class="btn btn-primary">Run Live Risk Prediction</button>
+                  <button type="button" id="compare-modes-btn" class="btn btn-ghost">Compare All 4 Modes</button>
+                  <span class="muted small">Model estimate only — not a delivery guarantee.</span>
+                </div>
+              </form>
+              <div id="mode-compare-panel" class="mode-compare-panel hidden"></div>
+            </div>
+
+            <div class="card" id="predict-result-card">
+              <div class="card-head">
+                <h3>Prediction Output &amp; Local SHAP</h3>
+                <span id="pred-tier-badge" class="badge badge-neutral">Awaiting Input</span>
+              </div>
+              <div class="gauge-row">
+                <div class="radial-gauge">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" class="gauge-track"/>
+                    <circle id="gauge-arc" cx="60" cy="60" r="50" class="gauge-fill" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div id="gauge-pct" class="gauge-val">—</div>
+                    <div class="gauge-lbl">Late Prob.</div>
+                  </div>
+                </div>
+                <div class="pred-actions-box">
+                  <div class="small muted">Suggested Operational Actions</div>
+                  <ul id="pred-actions" class="clean-list"><li>Submit order details to view risk-tailored operational actions.</li></ul>
+                </div>
+              </div>
+              <div class="chart-wrap compact"><canvas id="chart-local-shap"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Chronological Model Benchmark (Unseen Future Test Set)</h3>
+              <span class="tag">Jul 2017 – Jan 2018</span>
+            </div>
+            <div class="table-wrap"><table id="ml-benchmark-table" class="data-table"></table></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card chart-card"><div class="card-head"><h3>ROC Curves</h3></div><div class="chart-wrap"><canvas id="chart-roc"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Precision-Recall Curves</h3></div><div class="chart-wrap"><canvas id="chart-pr"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Calibration Curve</h3></div><div class="chart-wrap"><canvas id="chart-cal"></canvas></div></div>
+          </div>
+
+          <div class="callout callout-amber" id="ablation-callout"></div>
+        </section>
+
+        <!-- VIEW 3: EXPLAINABLE AI (SHAP) -->
+        <section id="view-explainability" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">MODEL TRANSPARENCY · TREEEXPLAINER</div>
+              <h2>Explainable AI (SHAP)</h2>
+              <p>Global feature importance share, directional log-odds impacts, and shipping-mode calibration diagnostics.</p>
+            </div>
+          </div>
+          <div id="shap-kpi-grid" class="kpi-grid cols-4"></div>
+          <div class="callout callout-amber">
+            <strong>Methodological Caveat:</strong> SHAP values measure statistical association with the model's log-odds predictions, not proven real-world causation.
+          </div>
+          <div class="grid-2">
+            <div class="card chart-card"><div class="card-head"><h3>Grouped Business Attribute Share (%)</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-grouped"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Directional Impact (Mean Signed SHAP)</h3></div><div class="chart-wrap tall"><canvas id="chart-shap-signed"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Observed vs. Predicted Late Rate by Shipping Mode (Test Set)</h3><span class="tag tag-teal">Well-Calibrated</span></div>
+            <div class="table-wrap"><table id="shap-diag-table" class="data-table"></table></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PROFIT LEAKAGE INTELLIGENCE -->
+        <section id="view-profit-leakage" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">FINANCIAL DIAGNOSTICS &amp; STATISTICAL CHECKS</div>
+              <h2>Profit Leakage Intelligence</h2>
+              <p>Order-level P&amp;L analysis, transparent Leakage Score rankings, non-causal validation, and clearly labeled improvement scenarios.</p>
+            </div>
+          </div>
+          <div id="prof-kpi-grid" class="kpi-grid cols-5"></div>
+          <div id="prof-stat-banner" class="callout callout-amber"></div>
+          <div class="grid-2">
+            <div class="card chart-card">
+              <div class="card-head"><h3>Top 12 Categories by Leakage Score (0–100)</h3></div>
+              <div class="chart-wrap tall"><canvas id="chart-prof-leak"></canvas></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head"><h3>High-Sales vs. Profit Margin Matrix</h3><span class="tag">Products</span></div>
+              <div class="chart-wrap tall"><canvas id="chart-prof-scatter"></canvas></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card chart-card"><div class="card-head"><h3>Discount Band Impact</h3></div><div class="chart-wrap"><canvas id="chart-prof-discount"></canvas></div></div>
+            <div class="card chart-card"><div class="card-head"><h3>Profitability by Shipping Mode</h3></div><div class="chart-wrap"><canvas id="chart-prof-mode"></canvas></div></div>
+          </div>
+          <div id="prof-scenarios-grid" class="grid-3"></div>
+          <div class="card">
+            <div class="card-head"><h3>Top 20 Most Severe Loss-Making Orders</h3></div>
+            <div class="table-wrap"><table id="prof-orders-table" class="data-table"></table></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: DEMAND FORECASTING -->
+        <section id="view-forecasting" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">TIME-SERIES VALIDATION · ETS, SARIMA, MA, SNAIVE</div>
+              <h2>Demand Forecasting Engine</h2>
+              <p>Monthly unit demand forecasts with 80% prediction intervals and explicit governance over the Oct 2017 catalog shift.</p>
+            </div>
+            <div class="segmented" role="tablist">
+              <button class="seg-btn active" data-regime="stable">Pre-Oct 2017 Stable</button>
+              <button class="seg-btn" data-regime="full">Full History</button>
+            </div>
+          </div>
+          <div id="fc-kpi-grid" class="kpi-grid cols-4"></div>
+          <div class="callout callout-amber" id="fc-regime-note"></div>
+          <div class="grid-2-wide">
+            <div class="card chart-card"><div class="card-head"><h3 id="fc-global-title">Global Monthly Demand &amp; 6-Month Forecast</h3><span class="tag">80% Interval</span></div><div class="chart-wrap tall"><canvas id="chart-fc-global"></canvas></div></div>
+            <div class="card"><div class="card-head"><h3>Model Backtest Leaderboard</h3></div><div class="table-wrap"><table id="fc-global-table" class="data-table"></table></div></div>
+          </div>
+          <div class="grid-2-wide">
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Category Forecast</h3>
+                <select id="fc-cat-select" class="inline-select"></select>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-fc-cat"></canvas></div>
+              <p id="fc-cat-note" class="muted small mt-8"></p>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head"><h3>Monthly Seasonality Index</h3><span class="tag">1.0 = Avg</span></div>
+              <div class="chart-wrap"><canvas id="chart-fc-season"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Eligible Categories Summary (≥24 Months)</h3></div>
+            <div class="table-wrap"><table id="fc-cat-table" class="data-table"></table></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Excluded Short-History Categories (&lt;24 Months)</h3><span class="tag tag-rose">Not Extrapolated</span></div>
+            <div id="fc-excluded-chips" class="chip-wrap"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: REGIONAL NETWORK -->
+        <section id="view-regional" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">GLOBAL FOOTPRINT · 164 VERIFIED ISO-3 COUNTRIES</div>
+              <h2>Regional Supply Chain Intelligence</h2>
+              <p>Market-level performance, 23-region risk-vs-margin quadrant, and Region × Shipping Mode delay matrix.</p>
+            </div>
+          </div>
+          <div class="callout callout-info" id="reg-caveat"></div>
+          <div id="reg-market-kpis" class="kpi-grid cols-5"></div>
+          <div class="grid-2">
+            <div class="card chart-card"><div class="card-head"><h3>23-Region Late Rate vs. Profit Margin Quadrant</h3></div><div class="chart-wrap tall"><canvas id="chart-reg-quad"></canvas></div></div>
+            <div class="card">
+              <div class="card-head"><h3>Late Rate Heatmap: Region × Shipping Mode</h3><span class="tag">Active %</span></div>
+              <div id="reg-heatmap" class="heatmap-wrap"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Top Global Destination Countries (Normalized ISO-3)</h3></div>
+            <div class="table-wrap"><table id="reg-countries-table" class="data-table"></table></div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: AI SUPPLY CHAIN COPILOT -->
+        <section id="view-copilot" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">SAFE GROUNDED ASSISTANT · ZERO ARBITRARY SQL</div>
+              <h2>AI Supply Chain Copilot</h2>
+              <p>Ask business questions backed strictly by validated SQL views and ML artifacts — works offline with zero API keys required.</p>
+            </div>
+          </div>
+          <div class="card copilot-shell">
+            <div class="prompt-chips" id="copilot-chips">
+              <button class="chip-btn" data-q="Why are late deliveries increasing?">Why are late deliveries increasing?</button>
+              <button class="chip-btn" data-q="Which shipping mode performs best?">Which shipping mode performs best?</button>
+              <button class="chip-btn" data-q="Which region is losing the most profit?">Which region is losing the most profit?</button>
+              <button class="chip-btn" data-q="Which product category has the highest profit margin?">Highest margin category?</button>
+              <button class="chip-btn" data-q="What are the main factors affecting delivery risk?">Main SHAP risk drivers?</button>
+              <button class="chip-btn" data-q="What demand trends should management prepare for?">Upcoming demand trends?</button>
+            </div>
+            <div id="copilot-messages" class="chat-feed">
+              <div class="chat-empty">
+                <div class="ce-icon">◈</div>
+                <h3>NEXCHAIN Grounded Copilot Ready</h3>
+                <p>Select any executive prompt above or type a question below. Every answer cites the exact SQL views or ML artifacts queried.</p>
+              </div>
+            </div>
+            <form id="copilot-form" class="chat-composer">
+              <input id="copilot-input" type="text" maxlength="500" placeholder="Ask about delays, shipping modes, margins, regions, SHAP factors, or demand..." required />
+              <button type="submit" id="copilot-send" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 9: ORDER EXPLORER -->
+        <section id="view-orders" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">OPERATIONAL LEDGER · 65,752 UNIQUE ORDERS</div>
+              <h2>Order-Level P&amp;L Explorer</h2>
+              <p>Search, filter, sort, and export paginated order records directly from the <code>vw_order_level_profit_loss</code> SQL view.</p>
+            </div>
+            <button id="ord-export-btn" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+          <div class="card explorer-bar">
+            <div class="filter-item span-search">
+              <label for="ord-search">Search (Order ID, Region, Country, Segment)</label>
+              <input id="ord-search" type="text" maxlength="64" placeholder="e.g. 77202, France, Western Europe..." />
+            </div>
+            <div class="filter-item">
+              <label for="ord-mode">Shipping Mode</label>
+              <select id="ord-mode">
+                <option value="">All Modes</option>
+                <option value="First Class">First Class</option>
+                <option value="Second Class">Second Class</option>
+                <option value="Same Day">Same Day</option>
+                <option value="Standard Class">Standard Class</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="ord-sort">Sort By</label>
+              <select id="ord-sort">
+                <option value="profit_asc">Worst Loss First</option>
+                <option value="profit_desc">Highest Profit First</option>
+                <option value="revenue_desc">Highest Revenue First</option>
+                <option value="margin_asc">Lowest Margin First</option>
+                <option value="date_desc">Most Recent First</option>
+              </select>
+            </div>
+            <div class="toggle-group">
+              <label class="check-pill"><input id="ord-loss-only" type="checkbox" /> <span>Loss-Making</span></label>
+              <label class="check-pill"><input id="ord-late-only" type="checkbox" /> <span>Late Item</span></label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 id="ord-count-label">Orders</h3>
+              <div class="pager">
+                <button id="ord-prev" class="btn btn-ghost btn-sm">← Prev</button>
+                <span id="ord-page-info" class="muted small mono">Page 1</span>
+                <button id="ord-next" class="btn btn-ghost btn-sm">Next →</button>
+              </div>
+            </div>
+            <div class="table-wrap tall-table"><table id="ord-table" class="data-table"></table></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: BUSINESS RECOMMENDATIONS -->
+        <section id="view-recommendations" class="page-view">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">EVIDENCE-BACKED ACTION ENGINE</div>
+              <h2>Business Recommendations</h2>
+              <p>Prioritized supply chain interventions tied directly to verified DataCo metrics and explicit confidence caveats.</p>
+            </div>
+            <div class="segmented" id="rec-filter-seg">
+              <button class="seg-btn active" data-prio="ALL">All</button>
+              <button class="seg-btn" data-prio="Critical">Critical</button>
+              <button class="seg-btn" data-prio="High">High</button>
+              <button class="seg-btn" data-prio="Medium">Medium</button>
+            </div>
+          </div>
+          <div id="rec-grid" class="rec-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="cmd-input" type="text" placeholder="Type a view, action, or Copilot question..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

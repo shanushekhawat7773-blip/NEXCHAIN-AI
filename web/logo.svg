@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="Nexchain mark">
+  <rect width="40" height="40" rx="8" fill="#0B1528"/>
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="7.25" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <!-- Swiss-minimalist interlocking N-link logistics monogram -->
+  <path d="M11 28.5V11.5H15.2L24.8 24.4V11.5H29V28.5H24.8L15.2 15.6V28.5H11Z" fill="#FFFFFF"/>
+  <!-- Precision transit-vector notch -->
+  <rect x="24.8" y="11.5" width="4.2" height="5.2" fill="#2563EB"/>
+</svg>

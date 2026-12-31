@@ -1,0 +1,35 @@
+# Core Data & Numerical Computing
+pandas>=3.1.0
+numpy>=2.5.3
+scipy>=1.18.1
+pyarrow>=26.0.0
+
+# Machine Learning, Gradient Boosting & Explainability
+scikit-learn>=1.9.1
+xgboost>=3.5.0
+lightgbm>=4.7.0
+shap>=0.54.1
+joblib>=1.6.0
+
+# Time-Series Forecasting
+statsmodels>=0.15.0
+
+# Database & ORM
+SQLAlchemy>=2.1.1
+
+# REST API Backend
+fastapi>=0.141.1
+uvicorn>=0.53.0
+pydantic>=2.13.5
+
+# Interactive Dashboard & Visualization
+streamlit>=1.66.1
+plotly>=7.1.0
+
+# Export & HTTP Utilities
+openpyxl>=3.1.5
+requests>=2.34.2
+httpx>=0.28.1
+
+# Testing
+pytest>=9.1.1

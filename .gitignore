@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+*.pem
+*.key
+kaggle.json
+
+# Data & Generated Artifacts (raw large CSVs & DB kept out of Git by default)
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+data/db/*.db
+data/db/*.sqlite
+data/db/*.sqlite3
+powerbi/exports/*.csv
+powerbi/exports/*.xlsx
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/db/.gitkeep
+!powerbi/exports/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,127 @@
+{
+  "validation": {
+    "row_count": 180519,
+    "column_count": 53,
+    "is_valid": true,
+    "missing_columns": [],
+    "extra_columns": [],
+    "duplicate_full_rows": 0,
+    "duplicate_order_item_ids": 0,
+    "unique_order_ids": 65752,
+    "unique_order_item_ids": 180519,
+    "null_counts": {
+      "Customer Lname": 8,
+      "Customer Zipcode": 3,
+      "Order Zipcode": 155679,
+      "Product Description": 180519
+    },
+    "null_pct": {
+      "Customer Lname": 0.0044,
+      "Customer Zipcode": 0.0017,
+      "Order Zipcode": 86.2397,
+      "Product Description": 100.0
+    },
+    "invalid_order_dates": 0,
+    "invalid_shipping_dates": 0,
+    "impossible_date_sequences": 0,
+    "order_date_min": "2015-01-01 00:00:00",
+    "order_date_max": "2018-01-31 23:38:00",
+    "shipping_date_min": "2015-01-03 00:00:00",
+    "shipping_date_max": "2018-02-06 22:14:00",
+    "numeric_state_anomalies": [
+      "91732",
+      "95758"
+    ],
+    "whitespace_issue_counts": {
+      "Product Name": 1774,
+      "Category Name": 1543,
+      "Order Region": 17925,
+      "Department Name": 362
+    },
+    "category_id_name_mismatches": {
+      "Electronics": [
+        13,
+        37
+      ]
+    },
+    "financial_identity_checks": {
+      "max_diff_benefit_vs_profit": 0.0,
+      "max_diff_sales_per_cust_vs_total": 0.0,
+      "max_diff_total_vs_sales_minus_disc": 0.010014,
+      "max_diff_sales_vs_price_x_qty": 2.3e-05
+    },
+    "warnings": [
+      "Numeric values in Customer State: ['91732', '95758']",
+      "Category Name -> multiple Category Id mappings: {'Electronics': [13, 37]}"
+    ]
+  },
+  "cleaning_audit": {
+    "input_rows": 180519,
+    "dropped_columns": {
+      "Product Description": "100% null (180,519 missing values)",
+      "Customer Email": "Masked constant value ('XXXXXXXXX')",
+      "Customer Password": "Masked constant value ('XXXXXXXXX')",
+      "Product Status": "Zero-variance constant (0)",
+      "Benefit per order": "Exact duplicate of Order Profit Per Order (max diff = 0.0)",
+      "Sales per customer": "Exact duplicate of Order Item Total (max diff = 0.0)",
+      "Order Customer Id": "Exact duplicate of Customer Id",
+      "Order Item Cardprod Id": "Exact duplicate of Product Card Id",
+      "Product Category Id": "Exact duplicate of Category Id",
+      "Product Price": "Exact duplicate of Order Item Product Price"
+    },
+    "imputed_or_flagged": {
+      "customer_lname_filled_unknown": 8,
+      "customer_zipcode_filled_unknown": 3,
+      "order_zipcode_filled_unknown_and_flagged": 155679
+    },
+    "anomalies_handled": {
+      "duplicates_removed": 0,
+      "invalid_dates_removed": 0,
+      "impossible_date_sequences_flagged": 0,
+      "numeric_customer_state_flagged": 3,
+      "unmapped_country_iso3": []
+    },
+    "output_rows": 180519,
+    "output_columns": 63,
+    "unique_orders": 65752,
+    "canceled_or_fraud_rows": 7754,
+    "loss_making_rows": 33784
+  },
+  "summary_kpis": {
+    "total_order_items": 180519,
+    "total_unique_orders": 65752,
+    "total_gross_sales": 36784735.01,
+    "total_net_sales": 33054402.38,
+    "total_discount": 3730378.4,
+    "total_profit": 3966902.97,
+    "profit_margin_net_pct": 12.0,
+    "late_delivery_rate_all_pct": 54.83,
+    "late_delivery_rate_active_pct": 57.29,
+    "loss_making_items": 33784,
+    "total_loss_amount": -3883547.35
+  },
+  "database": {
+    "db_url_type": "sqlite",
+    "mode": "full_replace",
+    "rows_written": {
+      "dim_departments": 11,
+      "dim_categories": 51,
+      "dim_products": 118,
+      "dim_customers": 20652,
+      "dim_orders": 65752,
+      "fact_order_items": 180519
+    },
+    "total_fact_rows": 180519,
+    "views_created": [
+      "vw_monthly_delivery_performance",
+      "vw_regional_order_performance",
+      "vw_shipping_mode_comparison",
+      "vw_product_category_profitability",
+      "vw_late_delivery_rate",
+      "vw_order_level_profit_loss",
+      "vw_customer_segment_performance",
+      "vw_demand_trends",
+      "vw_high_risk_shipment_analysis"
+    ]
+  }
+}

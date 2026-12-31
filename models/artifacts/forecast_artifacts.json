@@ -1,0 +1,4288 @@
+{
+  "methodology": "Monthly unit demand forecasting using 4 models (Seasonal Naive baseline, 3-Month Moving Average, Holt-Winters Exponential Smoothing, and SARIMA) evaluated on chronological holdout windows. Zero-demand months are preserved explicitly. Categories with fewer than 24 observed months are excluded to avoid unreliable forecasts.",
+  "distinction_note": "Demand forecasting predicts expected customer unit demand. Full inventory optimization additionally requires supplier lead times, unit holding costs, stockout penalties, and MOQs, which are not present in the DataCo dataset.",
+  "global_full_history": {
+    "series": "All Categories (Full History)",
+    "history_months": 37,
+    "zero_demand_months": 0,
+    "best_model": "moving_average_3m",
+    "validation_window_months": 6,
+    "leaderboard": [
+      {
+        "model": "moving_average_3m",
+        "mae": 5815.28,
+        "rmse": 7004.68,
+        "wape_pct": 114.82,
+        "mape_pct": 262.83
+      },
+      {
+        "model": "exponential_smoothing",
+        "mae": 5949.01,
+        "rmse": 7231.66,
+        "wape_pct": 117.46,
+        "mape_pct": 270.69
+      },
+      {
+        "model": "sarima",
+        "mae": 6007.44,
+        "rmse": 7307.35,
+        "wape_pct": 118.61,
+        "mape_pct": 273.38
+      },
+      {
+        "model": "seasonal_naive",
+        "mae": 6564.33,
+        "rmse": 7770.57,
+        "wape_pct": 129.61,
+        "mape_pct": 292.06
+      }
+    ],
+    "historical_dates": [
+      "2015-01",
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03",
+      "2016-04",
+      "2016-05",
+      "2016-06",
+      "2016-07",
+      "2016-08",
+      "2016-09",
+      "2016-10",
+      "2016-11",
+      "2016-12",
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09",
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01"
+    ],
+    "historical_demand": [
+      11854.0,
+      10438.0,
+      12062.0,
+      11287.0,
+      11902.0,
+      11203.0,
+      11800.0,
+      11612.0,
+      11366.0,
+      11703.0,
+      11463.0,
+      11790.0,
+      11597.0,
+      10765.0,
+      11349.0,
+      11208.0,
+      11603.0,
+      11008.0,
+      11652.0,
+      11683.0,
+      11284.0,
+      11936.0,
+      11493.0,
+      11774.0,
+      11605.0,
+      11070.0,
+      11676.0,
+      11189.0,
+      11033.0,
+      10194.0,
+      11091.0,
+      11095.0,
+      10502.0,
+      2490.0,
+      2055.0,
+      2124.0,
+      2123.0
+    ],
+    "backtest_dates": [
+      "2017-08",
+      "2017-09",
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01"
+    ],
+    "backtest_predictions": {
+      "seasonal_naive": [
+        11683.0,
+        11284.0,
+        11936.0,
+        11493.0,
+        11774.0,
+        11605.0
+      ],
+      "moving_average_3m": [
+        10772.7,
+        10772.7,
+        10772.7,
+        10772.7,
+        10772.7,
+        10772.7
+      ],
+      "exponential_smoothing": [
+        11019.0,
+        10698.2,
+        11192.1,
+        10850.9,
+        11154.8,
+        11016.1
+      ],
+      "sarima": [
+        11130.0,
+        10717.5,
+        11386.8,
+        10932.0,
+        11220.6,
+        11046.9
+      ]
+    },
+    "forecast_dates": [
+      "2018-02",
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07"
+    ],
+    "forecast_demand": [
+      2100.7,
+      2100.7,
+      2100.7,
+      2100.7,
+      2100.7,
+      2100.7
+    ],
+    "forecast_lower_80": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forecast_upper_80": [
+      7420.1,
+      7420.1,
+      7420.1,
+      7420.1,
+      7420.1,
+      7420.1
+    ],
+    "recent_6m_avg": 5064.8,
+    "prior_6m_avg": 11042.2,
+    "recent_trend_pct": -54.13,
+    "forecast_vs_recent_pct": -58.52,
+    "planning_flag": "Declining Demand \u2014 Monitor Overstock Risk",
+    "seasonality_index": [
+      {
+        "month": 1,
+        "index": 0.895
+      },
+      {
+        "month": 2,
+        "index": 1.036
+      },
+      {
+        "month": 3,
+        "index": 1.127
+      },
+      {
+        "month": 4,
+        "index": 1.082
+      },
+      {
+        "month": 5,
+        "index": 1.109
+      },
+      {
+        "month": 6,
+        "index": 1.041
+      },
+      {
+        "month": 7,
+        "index": 1.109
+      },
+      {
+        "month": 8,
+        "index": 1.104
+      },
+      {
+        "month": 9,
+        "index": 1.065
+      },
+      {
+        "month": 10,
+        "index": 0.839
+      },
+      {
+        "month": 11,
+        "index": 0.803
+      },
+      {
+        "month": 12,
+        "index": 0.825
+      }
+    ],
+    "regime_shift_note": "Dataset shows an abrupt structural volume drop beginning Oct 2017 (~5,200 to ~2,100 items/month) due to a catalog assortment transition (19 categories exit, 18 new categories enter). Forecast uncertainty is elevated."
+  },
+  "global_stable_regime": {
+    "series": "All Categories (Stable Pre-Oct 2017 Regime)",
+    "history_months": 33,
+    "zero_demand_months": 0,
+    "best_model": "seasonal_naive",
+    "validation_window_months": 6,
+    "leaderboard": [
+      {
+        "model": "seasonal_naive",
+        "mae": 555.67,
+        "rmse": 613.71,
+        "wape_pct": 5.12,
+        "mape_pct": 5.19
+      },
+      {
+        "model": "exponential_smoothing",
+        "mae": 581.53,
+        "rmse": 643.59,
+        "wape_pct": 5.36,
+        "mape_pct": 5.43
+      },
+      {
+        "model": "moving_average_3m",
+        "mae": 599.67,
+        "rmse": 704.22,
+        "wape_pct": 5.53,
+        "mape_pct": 5.65
+      },
+      {
+        "model": "sarima",
+        "mae": 856.55,
+        "rmse": 896.78,
+        "wape_pct": 7.89,
+        "mape_pct": 7.97
+      }
+    ],
+    "historical_dates": [
+      "2015-01",
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03",
+      "2016-04",
+      "2016-05",
+      "2016-06",
+      "2016-07",
+      "2016-08",
+      "2016-09",
+      "2016-10",
+      "2016-11",
+      "2016-12",
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09"
+    ],
+    "historical_demand": [
+      11854.0,
+      10438.0,
+      12062.0,
+      11287.0,
+      11902.0,
+      11203.0,
+      11800.0,
+      11612.0,
+      11366.0,
+      11703.0,
+      11463.0,
+      11790.0,
+      11597.0,
+      10765.0,
+      11349.0,
+      11208.0,
+      11603.0,
+      11008.0,
+      11652.0,
+      11683.0,
+      11284.0,
+      11936.0,
+      11493.0,
+      11774.0,
+      11605.0,
+      11070.0,
+      11676.0,
+      11189.0,
+      11033.0,
+      10194.0,
+      11091.0,
+      11095.0,
+      10502.0
+    ],
+    "backtest_dates": [
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09"
+    ],
+    "backtest_predictions": {
+      "seasonal_naive": [
+        11208.0,
+        11603.0,
+        11008.0,
+        11652.0,
+        11683.0,
+        11284.0
+      ],
+      "moving_average_3m": [
+        11450.3,
+        11450.3,
+        11450.3,
+        11450.3,
+        11450.3,
+        11450.3
+      ],
+      "exponential_smoothing": [
+        11212.3,
+        11717.3,
+        11070.4,
+        11690.9,
+        11612.4,
+        11289.9
+      ],
+      "sarima": [
+        11498.9,
+        11912.1,
+        11312.2,
+        11954.0,
+        11973.5,
+        11592.7
+      ]
+    },
+    "forecast_dates": [
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01",
+      "2018-02",
+      "2018-03"
+    ],
+    "forecast_demand": [
+      11936.0,
+      11493.0,
+      11774.0,
+      11605.0,
+      11070.0,
+      11676.0
+    ],
+    "forecast_lower_80": [
+      11137.2,
+      10363.3,
+      10390.4,
+      10007.4,
+      9283.8,
+      9719.3
+    ],
+    "forecast_upper_80": [
+      12734.8,
+      12622.7,
+      13157.6,
+      13202.6,
+      12856.2,
+      13632.7
+    ],
+    "recent_6m_avg": 10850.7,
+    "prior_6m_avg": 11592.3,
+    "recent_trend_pct": -6.4,
+    "forecast_vs_recent_pct": 6.84,
+    "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+    "seasonality_index": [
+      {
+        "month": 1,
+        "index": 1.028
+      },
+      {
+        "month": 2,
+        "index": 0.946
+      },
+      {
+        "month": 3,
+        "index": 1.028
+      },
+      {
+        "month": 4,
+        "index": 0.987
+      },
+      {
+        "month": 5,
+        "index": 1.012
+      },
+      {
+        "month": 6,
+        "index": 0.95
+      },
+      {
+        "month": 7,
+        "index": 1.012
+      },
+      {
+        "month": 8,
+        "index": 1.008
+      },
+      {
+        "month": 9,
+        "index": 0.972
+      },
+      {
+        "month": 10,
+        "index": 1.039
+      },
+      {
+        "month": 11,
+        "index": 1.009
+      },
+      {
+        "month": 12,
+        "index": 1.036
+      }
+    ],
+    "regime_shift_note": "Evaluated exclusively on Jan 2015\u2013Sep 2017 (33 continuous months) to isolate baseline demand accuracy without the Oct 2017 catalog transition."
+  },
+  "category_summary": [
+    {
+      "category_name": "Cleats",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "exponential_smoothing",
+      "wape_pct": 4.44,
+      "mae": 96.98,
+      "rmse": 124.45,
+      "recent_6m_avg": 2183.7,
+      "forecast_next_6m_avg": 2210.3,
+      "forecast_vs_recent_pct": 1.22,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Women's Apparel",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "seasonal_naive",
+      "wape_pct": 4.76,
+      "mae": 89.0,
+      "rmse": 99.91,
+      "recent_6m_avg": 1868.8,
+      "forecast_next_6m_avg": 1947.2,
+      "forecast_vs_recent_pct": 4.19,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Indoor/Outdoor Games",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 4.55,
+      "mae": 77.43,
+      "rmse": 93.01,
+      "recent_6m_avg": 1701.2,
+      "forecast_next_6m_avg": 1768.1,
+      "forecast_vs_recent_pct": 3.94,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Cardio Equipment",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "seasonal_naive",
+      "wape_pct": 4.42,
+      "mae": 48.5,
+      "rmse": 62.22,
+      "recent_6m_avg": 1098.0,
+      "forecast_next_6m_avg": 1178.7,
+      "forecast_vs_recent_pct": 7.35,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Shop By Sport",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "moving_average_3m",
+      "wape_pct": 5.44,
+      "mae": 54.28,
+      "rmse": 58.17,
+      "recent_6m_avg": 997.5,
+      "forecast_next_6m_avg": 996.0,
+      "forecast_vs_recent_pct": -0.15,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Men's Footwear",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 3.86,
+      "mae": 26.51,
+      "rmse": 28.5,
+      "recent_6m_avg": 687.7,
+      "forecast_next_6m_avg": 643.8,
+      "forecast_vs_recent_pct": -6.38,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Fishing",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 4.44,
+      "mae": 23.96,
+      "rmse": 29.95,
+      "recent_6m_avg": 539.0,
+      "forecast_next_6m_avg": 529.4,
+      "forecast_vs_recent_pct": -1.78,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Water Sports",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 5.75,
+      "mae": 28.05,
+      "rmse": 34.7,
+      "recent_6m_avg": 487.7,
+      "forecast_next_6m_avg": 491.7,
+      "forecast_vs_recent_pct": 0.83,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Camping & Hiking",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "moving_average_3m",
+      "wape_pct": 3.56,
+      "mae": 15.17,
+      "rmse": 20.75,
+      "recent_6m_avg": 425.8,
+      "forecast_next_6m_avg": 419.3,
+      "forecast_vs_recent_pct": -1.53,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Electronics",
+      "active_months": 28,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 16.49,
+      "mae": 48.93,
+      "rmse": 67.96,
+      "recent_6m_avg": 303.5,
+      "forecast_next_6m_avg": 333.8,
+      "forecast_vs_recent_pct": 10.0,
+      "planning_flag": "Increasing Demand \u2014 Review Safety Stock"
+    },
+    {
+      "category_name": "Accessories",
+      "active_months": 28,
+      "spans_full_window": false,
+      "best_model": "sarima",
+      "wape_pct": 13.55,
+      "mae": 25.77,
+      "rmse": 28.5,
+      "recent_6m_avg": 194.8,
+      "forecast_next_6m_avg": 191.9,
+      "forecast_vs_recent_pct": -1.51,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Golf Balls",
+      "active_months": 28,
+      "spans_full_window": false,
+      "best_model": "seasonal_naive",
+      "wape_pct": 15.67,
+      "mae": 23.0,
+      "rmse": 26.8,
+      "recent_6m_avg": 145.3,
+      "forecast_next_6m_avg": 151.7,
+      "forecast_vs_recent_pct": 4.36,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Girls' Apparel",
+      "active_months": 28,
+      "spans_full_window": false,
+      "best_model": "moving_average_3m",
+      "wape_pct": 11.94,
+      "mae": 13.4,
+      "rmse": 18.08,
+      "recent_6m_avg": 109.5,
+      "forecast_next_6m_avg": 114.7,
+      "forecast_vs_recent_pct": 4.72,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence"
+    },
+    {
+      "category_name": "Golf Gloves",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "exponential_smoothing",
+      "wape_pct": 25.39,
+      "mae": 18.16,
+      "rmse": 22.02,
+      "recent_6m_avg": 71.5,
+      "forecast_next_6m_avg": 83.5,
+      "forecast_vs_recent_pct": 16.8,
+      "planning_flag": "Increasing Demand \u2014 Review Safety Stock"
+    },
+    {
+      "category_name": "Trade-In",
+      "active_months": 33,
+      "spans_full_window": false,
+      "best_model": "moving_average_3m",
+      "wape_pct": 225.32,
+      "mae": 59.33,
+      "rmse": 64.97,
+      "recent_6m_avg": 26.3,
+      "forecast_next_6m_avg": 14.7,
+      "forecast_vs_recent_pct": -44.3,
+      "planning_flag": "Declining Demand \u2014 Monitor Overstock Risk"
+    }
+  ],
+  "category_forecasts": {
+    "Cleats": {
+      "series": "Cleats",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "exponential_smoothing",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "exponential_smoothing",
+          "mae": 96.98,
+          "rmse": 124.45,
+          "wape_pct": 4.44,
+          "mape_pct": 4.65
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 100.67,
+          "rmse": 132.65,
+          "wape_pct": 4.61,
+          "mape_pct": 4.82
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 109.5,
+          "rmse": 145.03,
+          "wape_pct": 5.01,
+          "mape_pct": 5.23
+        },
+        {
+          "model": "sarima",
+          "mae": 116.29,
+          "rmse": 150.24,
+          "wape_pct": 5.33,
+          "mape_pct": 5.62
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        2390.0,
+        2005.0,
+        2355.0,
+        2187.0,
+        2220.0,
+        2142.0,
+        2274.0,
+        2411.0,
+        2177.0,
+        2171.0,
+        2205.0,
+        2218.0,
+        2188.0,
+        2047.0,
+        2401.0,
+        2225.0,
+        2432.0,
+        2181.0,
+        2228.0,
+        2311.0,
+        2224.0,
+        2278.0,
+        2260.0,
+        2361.0,
+        2270.0,
+        2136.0,
+        2215.0,
+        2224.0,
+        2218.0,
+        1934.0,
+        2305.0,
+        2313.0,
+        2108.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          2225.0,
+          2432.0,
+          2181.0,
+          2228.0,
+          2311.0,
+          2224.0
+        ],
+        "moving_average_3m": [
+          2207.0,
+          2207.0,
+          2207.0,
+          2207.0,
+          2207.0,
+          2207.0
+        ],
+        "exponential_smoothing": [
+          2222.9,
+          2342.9,
+          2178.4,
+          2267.9,
+          2377.9,
+          2217.4
+        ],
+        "sarima": [
+          2282.0,
+          2333.7,
+          2240.5,
+          2257.7,
+          2291.2,
+          2256.4
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        2202.5,
+        2210.5,
+        2267.5,
+        2253.4,
+        2033.4,
+        2294.4
+      ],
+      "forecast_lower_80": [
+        2117.9,
+        2090.8,
+        2120.9,
+        2084.0,
+        1844.0,
+        2087.0
+      ],
+      "forecast_upper_80": [
+        2287.2,
+        2330.3,
+        2414.2,
+        2422.7,
+        2222.7,
+        2501.8
+      ],
+      "recent_6m_avg": 2183.7,
+      "prior_6m_avg": 2253.3,
+      "recent_trend_pct": -3.09,
+      "forecast_vs_recent_pct": 1.22,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.023
+        },
+        {
+          "month": 2,
+          "index": 0.925
+        },
+        {
+          "month": 3,
+          "index": 1.042
+        },
+        {
+          "month": 4,
+          "index": 0.992
+        },
+        {
+          "month": 5,
+          "index": 1.027
+        },
+        {
+          "month": 6,
+          "index": 0.935
+        },
+        {
+          "month": 7,
+          "index": 1.017
+        },
+        {
+          "month": 8,
+          "index": 1.051
+        },
+        {
+          "month": 9,
+          "index": 0.973
+        },
+        {
+          "month": 10,
+          "index": 0.997
+        },
+        {
+          "month": 11,
+          "index": 1.001
+        },
+        {
+          "month": 12,
+          "index": 1.026
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Women's Apparel": {
+      "series": "Women's Apparel",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "seasonal_naive",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "seasonal_naive",
+          "mae": 89.0,
+          "rmse": 99.91,
+          "wape_pct": 4.76,
+          "mape_pct": 4.76
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 119.83,
+          "rmse": 145.94,
+          "wape_pct": 6.41,
+          "mape_pct": 6.63
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 129.44,
+          "rmse": 150.79,
+          "wape_pct": 6.93,
+          "mape_pct": 7.06
+        },
+        {
+          "model": "sarima",
+          "mae": 161.75,
+          "rmse": 177.96,
+          "wape_pct": 8.66,
+          "mape_pct": 8.85
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        1857.0,
+        1807.0,
+        2004.0,
+        1938.0,
+        1926.0,
+        1742.0,
+        2163.0,
+        1920.0,
+        1875.0,
+        1962.0,
+        1773.0,
+        1873.0,
+        2069.0,
+        1715.0,
+        1847.0,
+        1797.0,
+        1923.0,
+        1881.0,
+        1969.0,
+        2082.0,
+        1859.0,
+        2011.0,
+        1847.0,
+        1859.0,
+        1974.0,
+        1956.0,
+        2036.0,
+        1702.0,
+        1860.0,
+        1889.0,
+        1867.0,
+        1926.0,
+        1969.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          1797.0,
+          1923.0,
+          1881.0,
+          1969.0,
+          2082.0,
+          1859.0
+        ],
+        "moving_average_3m": [
+          1988.7,
+          1988.7,
+          1988.7,
+          1988.7,
+          1988.7,
+          1988.7
+        ],
+        "exponential_smoothing": [
+          1914.1,
+          1971.1,
+          1858.1,
+          2112.6,
+          2047.6,
+          1913.6
+        ],
+        "sarima": [
+          2002.0,
+          2035.6,
+          2023.3,
+          2041.2,
+          2060.5,
+          2020.9
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        2011.0,
+        1847.0,
+        1859.0,
+        1974.0,
+        1956.0,
+        2036.0
+      ],
+      "forecast_lower_80": [
+        1801.7,
+        1551.0,
+        1496.5,
+        1555.4,
+        1488.0,
+        1523.3
+      ],
+      "forecast_upper_80": [
+        2220.3,
+        2143.0,
+        2221.5,
+        2392.6,
+        2424.0,
+        2548.7
+      ],
+      "recent_6m_avg": 1868.8,
+      "prior_6m_avg": 1947.2,
+      "recent_trend_pct": -4.02,
+      "forecast_vs_recent_pct": 4.19,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.032
+        },
+        {
+          "month": 2,
+          "index": 0.958
+        },
+        {
+          "month": 3,
+          "index": 1.03
+        },
+        {
+          "month": 4,
+          "index": 0.951
+        },
+        {
+          "month": 5,
+          "index": 0.999
+        },
+        {
+          "month": 6,
+          "index": 0.964
+        },
+        {
+          "month": 7,
+          "index": 1.049
+        },
+        {
+          "month": 8,
+          "index": 1.037
+        },
+        {
+          "month": 9,
+          "index": 0.998
+        },
+        {
+          "month": 10,
+          "index": 1.043
+        },
+        {
+          "month": 11,
+          "index": 0.95
+        },
+        {
+          "month": 12,
+          "index": 0.979
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Indoor/Outdoor Games": {
+      "series": "Indoor/Outdoor Games",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 77.43,
+          "rmse": 93.01,
+          "wape_pct": 4.55,
+          "mape_pct": 4.62
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 86.39,
+          "rmse": 108.7,
+          "wape_pct": 5.08,
+          "mape_pct": 5.27
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 86.83,
+          "rmse": 106.05,
+          "wape_pct": 5.1,
+          "mape_pct": 5.06
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 101.67,
+          "rmse": 109.63,
+          "wape_pct": 5.98,
+          "mape_pct": 5.97
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        1892.0,
+        1589.0,
+        1925.0,
+        1765.0,
+        1712.0,
+        1701.0,
+        1835.0,
+        1566.0,
+        1793.0,
+        1803.0,
+        1789.0,
+        1856.0,
+        1830.0,
+        1780.0,
+        1669.0,
+        1648.0,
+        1770.0,
+        1585.0,
+        1805.0,
+        1605.0,
+        1741.0,
+        1995.0,
+        1759.0,
+        1860.0,
+        1771.0,
+        1764.0,
+        1720.0,
+        1836.0,
+        1775.0,
+        1552.0,
+        1736.0,
+        1699.0,
+        1609.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          1648.0,
+          1770.0,
+          1585.0,
+          1805.0,
+          1605.0,
+          1741.0
+        ],
+        "moving_average_3m": [
+          1751.7,
+          1751.7,
+          1751.7,
+          1751.7,
+          1751.7,
+          1751.7
+        ],
+        "exponential_smoothing": [
+          1681.2,
+          1715.7,
+          1617.7,
+          1794.7,
+          1560.2,
+          1741.7
+        ],
+        "sarima": [
+          1695.9,
+          1754.3,
+          1665.1,
+          1771.1,
+          1674.8,
+          1740.3
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        1851.7,
+        1743.7,
+        1792.3,
+        1749.7,
+        1746.3,
+        1725.2
+      ],
+      "forecast_lower_80": [
+        1725.8,
+        1617.4,
+        1666.0,
+        1623.4,
+        1620.0,
+        1598.9
+      ],
+      "forecast_upper_80": [
+        1977.7,
+        1870.0,
+        1918.6,
+        1876.0,
+        1872.6,
+        1851.5
+      ],
+      "recent_6m_avg": 1701.2,
+      "prior_6m_avg": 1811.5,
+      "recent_trend_pct": -6.09,
+      "forecast_vs_recent_pct": 3.94,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.047
+        },
+        {
+          "month": 2,
+          "index": 0.978
+        },
+        {
+          "month": 3,
+          "index": 1.012
+        },
+        {
+          "month": 4,
+          "index": 1.0
+        },
+        {
+          "month": 5,
+          "index": 1.002
+        },
+        {
+          "month": 6,
+          "index": 0.922
+        },
+        {
+          "month": 7,
+          "index": 1.024
+        },
+        {
+          "month": 8,
+          "index": 0.928
+        },
+        {
+          "month": 9,
+          "index": 0.98
+        },
+        {
+          "month": 10,
+          "index": 1.085
+        },
+        {
+          "month": 11,
+          "index": 1.014
+        },
+        {
+          "month": 12,
+          "index": 1.062
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Cardio Equipment": {
+      "series": "Cardio Equipment",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "seasonal_naive",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "seasonal_naive",
+          "mae": 48.5,
+          "rmse": 62.22,
+          "wape_pct": 4.42,
+          "mape_pct": 4.54
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 56.75,
+          "rmse": 82.94,
+          "wape_pct": 5.17,
+          "mape_pct": 5.42
+        },
+        {
+          "model": "sarima",
+          "mae": 86.59,
+          "rmse": 108.86,
+          "wape_pct": 7.89,
+          "mape_pct": 8.18
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 103.0,
+          "rmse": 115.03,
+          "wape_pct": 9.38,
+          "mape_pct": 9.63
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        1188.0,
+        978.0,
+        1145.0,
+        1062.0,
+        1411.0,
+        1271.0,
+        1110.0,
+        1148.0,
+        1144.0,
+        1274.0,
+        1089.0,
+        1162.0,
+        1202.0,
+        1044.0,
+        1098.0,
+        1116.0,
+        972.0,
+        1081.0,
+        1145.0,
+        1183.0,
+        1040.0,
+        1071.0,
+        1207.0,
+        1191.0,
+        1251.0,
+        1244.0,
+        1108.0,
+        1107.0,
+        1083.0,
+        999.0,
+        1148.0,
+        1154.0,
+        1097.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          1116.0,
+          972.0,
+          1081.0,
+          1145.0,
+          1183.0,
+          1040.0
+        ],
+        "moving_average_3m": [
+          1201.0,
+          1201.0,
+          1201.0,
+          1201.0,
+          1201.0,
+          1201.0
+        ],
+        "exponential_smoothing": [
+          1083.2,
+          1185.7,
+          1170.2,
+          1121.7,
+          1159.7,
+          1086.2
+        ],
+        "sarima": [
+          1167.5,
+          1229.1,
+          1185.6,
+          1160.0,
+          1144.7,
+          1202.1
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        1071.0,
+        1207.0,
+        1191.0,
+        1251.0,
+        1244.0,
+        1108.0
+      ],
+      "forecast_lower_80": [
+        916.3,
+        988.3,
+        923.1,
+        941.7,
+        898.1,
+        729.1
+      ],
+      "forecast_upper_80": [
+        1225.7,
+        1425.7,
+        1458.9,
+        1560.3,
+        1589.9,
+        1486.9
+      ],
+      "recent_6m_avg": 1098.0,
+      "prior_6m_avg": 1178.7,
+      "recent_trend_pct": -6.84,
+      "forecast_vs_recent_pct": 7.35,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.067
+        },
+        {
+          "month": 2,
+          "index": 0.957
+        },
+        {
+          "month": 3,
+          "index": 0.982
+        },
+        {
+          "month": 4,
+          "index": 0.963
+        },
+        {
+          "month": 5,
+          "index": 1.016
+        },
+        {
+          "month": 6,
+          "index": 0.982
+        },
+        {
+          "month": 7,
+          "index": 0.998
+        },
+        {
+          "month": 8,
+          "index": 1.022
+        },
+        {
+          "month": 9,
+          "index": 0.962
+        },
+        {
+          "month": 10,
+          "index": 1.031
+        },
+        {
+          "month": 11,
+          "index": 1.01
+        },
+        {
+          "month": 12,
+          "index": 1.035
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Shop By Sport": {
+      "series": "Shop By Sport",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "moving_average_3m",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "moving_average_3m",
+          "mae": 54.28,
+          "rmse": 58.17,
+          "wape_pct": 5.44,
+          "mape_pct": 5.39
+        },
+        {
+          "model": "sarima",
+          "mae": 56.59,
+          "rmse": 64.48,
+          "wape_pct": 5.67,
+          "mape_pct": 5.56
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 56.67,
+          "rmse": 73.56,
+          "wape_pct": 5.68,
+          "mape_pct": 5.66
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 70.12,
+          "rmse": 82.28,
+          "wape_pct": 7.03,
+          "mape_pct": 6.86
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        1068.0,
+        937.0,
+        1123.0,
+        946.0,
+        1035.0,
+        952.0,
+        978.0,
+        1021.0,
+        1034.0,
+        986.0,
+        1047.0,
+        1027.0,
+        955.0,
+        893.0,
+        966.0,
+        1043.0,
+        970.0,
+        942.0,
+        929.0,
+        1036.0,
+        971.0,
+        1010.0,
+        955.0,
+        971.0,
+        1083.0,
+        803.0,
+        1035.0,
+        1042.0,
+        1033.0,
+        922.0,
+        1060.0,
+        934.0,
+        994.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          1043.0,
+          970.0,
+          942.0,
+          929.0,
+          1036.0,
+          971.0
+        ],
+        "moving_average_3m": [
+          973.7,
+          973.7,
+          973.7,
+          973.7,
+          973.7,
+          973.7
+        ],
+        "exponential_smoothing": [
+          950.7,
+          958.7,
+          903.2,
+          909.7,
+          984.7,
+          958.7
+        ],
+        "sarima": [
+          943.1,
+          985.8,
+          946.6,
+          961.3,
+          976.8,
+          966.8
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        996.0,
+        996.0,
+        996.0,
+        996.0,
+        996.0,
+        996.0
+      ],
+      "forecast_lower_80": [
+        902.0,
+        902.0,
+        902.0,
+        902.0,
+        902.0,
+        902.0
+      ],
+      "forecast_upper_80": [
+        1090.0,
+        1090.0,
+        1090.0,
+        1090.0,
+        1090.0,
+        1090.0
+      ],
+      "recent_6m_avg": 997.5,
+      "prior_6m_avg": 976.2,
+      "recent_trend_pct": 2.19,
+      "forecast_vs_recent_pct": -0.15,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.045
+        },
+        {
+          "month": 2,
+          "index": 0.886
+        },
+        {
+          "month": 3,
+          "index": 1.051
+        },
+        {
+          "month": 4,
+          "index": 1.02
+        },
+        {
+          "month": 5,
+          "index": 1.022
+        },
+        {
+          "month": 6,
+          "index": 0.947
+        },
+        {
+          "month": 7,
+          "index": 0.998
+        },
+        {
+          "month": 8,
+          "index": 1.006
+        },
+        {
+          "month": 9,
+          "index": 1.009
+        },
+        {
+          "month": 10,
+          "index": 1.007
+        },
+        {
+          "month": 11,
+          "index": 1.01
+        },
+        {
+          "month": 12,
+          "index": 1.008
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Men's Footwear": {
+      "series": "Men's Footwear",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 26.51,
+          "rmse": 28.5,
+          "wape_pct": 3.86,
+          "mape_pct": 3.84
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 29.0,
+          "rmse": 35.19,
+          "wape_pct": 4.22,
+          "mape_pct": 4.15
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 31.67,
+          "rmse": 42.04,
+          "wape_pct": 4.6,
+          "mape_pct": 4.46
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 33.68,
+          "rmse": 38.01,
+          "wape_pct": 4.9,
+          "mape_pct": 4.88
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        620.0,
+        642.0,
+        618.0,
+        653.0,
+        644.0,
+        666.0,
+        664.0,
+        688.0,
+        678.0,
+        677.0,
+        661.0,
+        721.0,
+        683.0,
+        635.0,
+        675.0,
+        683.0,
+        677.0,
+        672.0,
+        687.0,
+        725.0,
+        684.0,
+        725.0,
+        656.0,
+        686.0,
+        663.0,
+        579.0,
+        726.0,
+        664.0,
+        740.0,
+        675.0,
+        707.0,
+        678.0,
+        662.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          683.0,
+          677.0,
+          672.0,
+          687.0,
+          725.0,
+          684.0
+        ],
+        "moving_average_3m": [
+          656.0,
+          656.0,
+          656.0,
+          656.0,
+          656.0,
+          656.0
+        ],
+        "exponential_smoothing": [
+          690.8,
+          683.3,
+          691.8,
+          698.3,
+          729.3,
+          703.8
+        ],
+        "sarima": [
+          628.9,
+          699.2,
+          641.1,
+          691.9,
+          692.4,
+          681.7
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        680.2,
+        635.8,
+        651.5,
+        639.4,
+        567.0,
+        688.9
+      ],
+      "forecast_lower_80": [
+        638.8,
+        592.3,
+        595.9,
+        580.7,
+        500.8,
+        619.3
+      ],
+      "forecast_upper_80": [
+        721.5,
+        679.4,
+        707.1,
+        698.0,
+        633.1,
+        758.6
+      ],
+      "recent_6m_avg": 687.7,
+      "prior_6m_avg": 672.5,
+      "recent_trend_pct": 2.26,
+      "forecast_vs_recent_pct": -6.38,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.974
+        },
+        {
+          "month": 2,
+          "index": 0.919
+        },
+        {
+          "month": 3,
+          "index": 1.0
+        },
+        {
+          "month": 4,
+          "index": 0.99
+        },
+        {
+          "month": 5,
+          "index": 1.021
+        },
+        {
+          "month": 6,
+          "index": 0.997
+        },
+        {
+          "month": 7,
+          "index": 1.019
+        },
+        {
+          "month": 8,
+          "index": 1.035
+        },
+        {
+          "month": 9,
+          "index": 1.002
+        },
+        {
+          "month": 10,
+          "index": 1.041
+        },
+        {
+          "month": 11,
+          "index": 0.978
+        },
+        {
+          "month": 12,
+          "index": 1.045
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Fishing": {
+      "series": "Fishing",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 23.96,
+          "rmse": 29.95,
+          "wape_pct": 4.44,
+          "mape_pct": 4.35
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 26.33,
+          "rmse": 30.69,
+          "wape_pct": 4.89,
+          "mape_pct": 4.83
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 27.3,
+          "rmse": 31.66,
+          "wape_pct": 5.06,
+          "mape_pct": 4.99
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 39.0,
+          "rmse": 42.24,
+          "wape_pct": 7.24,
+          "mape_pct": 7.15
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        542.0,
+        442.0,
+        525.0,
+        523.0,
+        516.0,
+        538.0,
+        515.0,
+        509.0,
+        508.0,
+        524.0,
+        539.0,
+        560.0,
+        553.0,
+        518.0,
+        528.0,
+        527.0,
+        502.0,
+        546.0,
+        523.0,
+        534.0,
+        508.0,
+        509.0,
+        560.0,
+        525.0,
+        503.0,
+        481.0,
+        516.0,
+        517.0,
+        534.0,
+        524.0,
+        545.0,
+        548.0,
+        566.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          527.0,
+          502.0,
+          546.0,
+          523.0,
+          534.0,
+          508.0
+        ],
+        "moving_average_3m": [
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        "exponential_smoothing": [
+          523.9,
+          507.9,
+          540.9,
+          517.9,
+          520.4,
+          506.9
+        ],
+        "sarima": [
+          515.9,
+          510.2,
+          520.2,
+          515.0,
+          517.5,
+          511.6
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        537.5,
+        530.4,
+        527.9,
+        527.0,
+        526.6,
+        527.0
+      ],
+      "forecast_lower_80": [
+        511.3,
+        502.9,
+        500.2,
+        499.3,
+        498.8,
+        499.2
+      ],
+      "forecast_upper_80": [
+        563.8,
+        558.0,
+        555.6,
+        554.7,
+        554.3,
+        554.7
+      ],
+      "recent_6m_avg": 539.0,
+      "prior_6m_avg": 515.7,
+      "recent_trend_pct": 4.52,
+      "forecast_vs_recent_pct": -1.78,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.016
+        },
+        {
+          "month": 2,
+          "index": 0.916
+        },
+        {
+          "month": 3,
+          "index": 0.997
+        },
+        {
+          "month": 4,
+          "index": 0.996
+        },
+        {
+          "month": 5,
+          "index": 0.986
+        },
+        {
+          "month": 6,
+          "index": 1.022
+        },
+        {
+          "month": 7,
+          "index": 1.006
+        },
+        {
+          "month": 8,
+          "index": 1.011
+        },
+        {
+          "month": 9,
+          "index": 1.005
+        },
+        {
+          "month": 10,
+          "index": 0.985
+        },
+        {
+          "month": 11,
+          "index": 1.048
+        },
+        {
+          "month": 12,
+          "index": 1.034
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Water Sports": {
+      "series": "Water Sports",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 28.05,
+          "rmse": 34.7,
+          "wape_pct": 5.75,
+          "mape_pct": 5.6
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 31.0,
+          "rmse": 36.97,
+          "wape_pct": 6.36,
+          "mape_pct": 6.2
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 34.13,
+          "rmse": 38.67,
+          "wape_pct": 7.0,
+          "mape_pct": 6.9
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 45.5,
+          "rmse": 46.32,
+          "wape_pct": 9.33,
+          "mape_pct": 9.34
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        471.0,
+        433.0,
+        480.0,
+        489.0,
+        495.0,
+        460.0,
+        472.0,
+        488.0,
+        436.0,
+        484.0,
+        464.0,
+        498.0,
+        454.0,
+        428.0,
+        453.0,
+        429.0,
+        516.0,
+        411.0,
+        515.0,
+        459.0,
+        473.0,
+        490.0,
+        475.0,
+        446.0,
+        432.0,
+        443.0,
+        495.0,
+        481.0,
+        485.0,
+        461.0,
+        471.0,
+        516.0,
+        512.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          429.0,
+          516.0,
+          411.0,
+          515.0,
+          459.0,
+          473.0
+        ],
+        "moving_average_3m": [
+          456.7,
+          456.7,
+          456.7,
+          456.7,
+          456.7,
+          456.7
+        ],
+        "exponential_smoothing": [
+          451.9,
+          498.4,
+          428.4,
+          486.4,
+          466.4,
+          447.4
+        ],
+        "sarima": [
+          444.3,
+          470.4,
+          456.1,
+          464.5,
+          460.4,
+          462.0
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        488.9,
+        495.9,
+        489.9,
+        489.5,
+        490.3,
+        495.8
+      ],
+      "forecast_lower_80": [
+        448.7,
+        455.6,
+        447.4,
+        445.9,
+        445.4,
+        449.8
+      ],
+      "forecast_upper_80": [
+        529.2,
+        536.1,
+        532.5,
+        533.1,
+        535.2,
+        541.9
+      ],
+      "recent_6m_avg": 487.7,
+      "prior_6m_avg": 463.5,
+      "recent_trend_pct": 5.21,
+      "forecast_vs_recent_pct": 0.83,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.962
+        },
+        {
+          "month": 2,
+          "index": 0.925
+        },
+        {
+          "month": 3,
+          "index": 1.012
+        },
+        {
+          "month": 4,
+          "index": 0.992
+        },
+        {
+          "month": 5,
+          "index": 1.061
+        },
+        {
+          "month": 6,
+          "index": 0.944
+        },
+        {
+          "month": 7,
+          "index": 1.034
+        },
+        {
+          "month": 8,
+          "index": 1.037
+        },
+        {
+          "month": 9,
+          "index": 1.007
+        },
+        {
+          "month": 10,
+          "index": 1.036
+        },
+        {
+          "month": 11,
+          "index": 0.999
+        },
+        {
+          "month": 12,
+          "index": 1.004
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Camping & Hiking": {
+      "series": "Camping & Hiking",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "moving_average_3m",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "moving_average_3m",
+          "mae": 15.17,
+          "rmse": 20.75,
+          "wape_pct": 3.56,
+          "mape_pct": 3.69
+        },
+        {
+          "model": "sarima",
+          "mae": 17.78,
+          "rmse": 19.97,
+          "wape_pct": 4.17,
+          "mape_pct": 4.22
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 21.07,
+          "rmse": 23.14,
+          "wape_pct": 4.95,
+          "mape_pct": 4.98
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 30.0,
+          "rmse": 34.17,
+          "wape_pct": 7.05,
+          "mape_pct": 7.0
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        415.0,
+        392.0,
+        405.0,
+        417.0,
+        392.0,
+        411.0,
+        412.0,
+        407.0,
+        436.0,
+        428.0,
+        430.0,
+        389.0,
+        416.0,
+        383.0,
+        433.0,
+        384.0,
+        426.0,
+        421.0,
+        418.0,
+        419.0,
+        385.0,
+        422.0,
+        426.0,
+        395.0,
+        425.0,
+        422.0,
+        450.0,
+        436.0,
+        451.0,
+        410.0,
+        431.0,
+        391.0,
+        436.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          384.0,
+          426.0,
+          421.0,
+          418.0,
+          419.0,
+          385.0
+        ],
+        "moving_average_3m": [
+          432.3,
+          432.3,
+          432.3,
+          432.3,
+          432.3,
+          432.3
+        ],
+        "exponential_smoothing": [
+          410.8,
+          419.3,
+          426.3,
+          425.3,
+          423.3,
+          420.8
+        ],
+        "sarima": [
+          411.8,
+          430.0,
+          421.5,
+          425.5,
+          423.6,
+          424.2
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        419.3,
+        419.3,
+        419.3,
+        419.3,
+        419.3,
+        419.3
+      ],
+      "forecast_lower_80": [
+        396.3,
+        396.3,
+        396.3,
+        396.3,
+        396.3,
+        396.3
+      ],
+      "forecast_upper_80": [
+        442.3,
+        442.3,
+        442.3,
+        442.3,
+        442.3,
+        442.3
+      ],
+      "recent_6m_avg": 425.8,
+      "prior_6m_avg": 423.3,
+      "recent_trend_pct": 0.59,
+      "forecast_vs_recent_pct": -1.53,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.007
+        },
+        {
+          "month": 2,
+          "index": 0.96
+        },
+        {
+          "month": 3,
+          "index": 1.033
+        },
+        {
+          "month": 4,
+          "index": 0.992
+        },
+        {
+          "month": 5,
+          "index": 1.018
+        },
+        {
+          "month": 6,
+          "index": 0.996
+        },
+        {
+          "month": 7,
+          "index": 1.011
+        },
+        {
+          "month": 8,
+          "index": 0.976
+        },
+        {
+          "month": 9,
+          "index": 1.008
+        },
+        {
+          "month": 10,
+          "index": 1.023
+        },
+        {
+          "month": 11,
+          "index": 1.03
+        },
+        {
+          "month": 12,
+          "index": 0.943
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Electronics": {
+      "series": "Electronics",
+      "history_months": 28,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 5,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 48.93,
+          "rmse": 67.96,
+          "wape_pct": 16.49,
+          "mape_pct": 20.27
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 50.2,
+          "rmse": 52.53,
+          "wape_pct": 16.91,
+          "mape_pct": 17.34
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 50.79,
+          "rmse": 70.14,
+          "wape_pct": 17.11,
+          "mape_pct": 20.99
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 69.2,
+          "rmse": 84.49,
+          "wape_pct": 23.32,
+          "mape_pct": 27.4
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "historical_demand": [
+        370.0,
+        333.0,
+        368.0,
+        279.0,
+        358.0,
+        334.0,
+        354.0,
+        376.0,
+        354.0,
+        316.0,
+        394.0,
+        409.0,
+        327.0,
+        341.0,
+        298.0,
+        260.0,
+        338.0,
+        349.0,
+        321.0,
+        375.0,
+        355.0,
+        406.0,
+        337.0,
+        332.0,
+        297.0,
+        299.0,
+        348.0,
+        208.0
+      ],
+      "backtest_dates": [
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          409.0,
+          327.0,
+          341.0,
+          298.0,
+          260.0
+        ],
+        "moving_average_3m": [
+          366.0,
+          366.0,
+          366.0,
+          366.0,
+          366.0
+        ],
+        "exponential_smoothing": [
+          347.2,
+          347.3,
+          347.4,
+          347.5,
+          347.6
+        ],
+        "sarima": [
+          343.8,
+          344.4,
+          344.5,
+          344.5,
+          344.5
+        ]
+      },
+      "forecast_dates": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10"
+      ],
+      "forecast_demand": [
+        323.3,
+        328.8,
+        312.4,
+        344.1,
+        332.3,
+        362.2
+      ],
+      "forecast_lower_80": [
+        268.9,
+        274.4,
+        258.0,
+        289.7,
+        277.9,
+        307.9
+      ],
+      "forecast_upper_80": [
+        377.7,
+        383.2,
+        366.8,
+        398.4,
+        386.7,
+        416.6
+      ],
+      "recent_6m_avg": 303.5,
+      "prior_6m_avg": 357.3,
+      "recent_trend_pct": -15.07,
+      "forecast_vs_recent_pct": 10.0,
+      "planning_flag": "Increasing Demand \u2014 Review Safety Stock",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.983
+        },
+        {
+          "month": 2,
+          "index": 0.962
+        },
+        {
+          "month": 3,
+          "index": 1.003
+        },
+        {
+          "month": 4,
+          "index": 0.739
+        },
+        {
+          "month": 5,
+          "index": 1.033
+        },
+        {
+          "month": 6,
+          "index": 1.013
+        },
+        {
+          "month": 7,
+          "index": 1.001
+        },
+        {
+          "month": 8,
+          "index": 1.114
+        },
+        {
+          "month": 9,
+          "index": 1.052
+        },
+        {
+          "month": 10,
+          "index": 1.071
+        },
+        {
+          "month": 11,
+          "index": 1.085
+        },
+        {
+          "month": 12,
+          "index": 1.099
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Accessories": {
+      "series": "Accessories",
+      "history_months": 28,
+      "zero_demand_months": 0,
+      "best_model": "sarima",
+      "validation_window_months": 5,
+      "leaderboard": [
+        {
+          "model": "sarima",
+          "mae": 25.77,
+          "rmse": 28.5,
+          "wape_pct": 13.55,
+          "mape_pct": 14.04
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 31.5,
+          "rmse": 36.46,
+          "wape_pct": 16.56,
+          "mape_pct": 18.05
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 35.6,
+          "rmse": 40.8,
+          "wape_pct": 18.72,
+          "mape_pct": 20.68
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 37.0,
+          "rmse": 46.6,
+          "wape_pct": 19.45,
+          "mape_pct": 20.52
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "historical_demand": [
+        154.0,
+        149.0,
+        181.0,
+        154.0,
+        233.0,
+        196.0,
+        187.0,
+        205.0,
+        181.0,
+        216.0,
+        210.0,
+        186.0,
+        187.0,
+        178.0,
+        177.0,
+        236.0,
+        211.0,
+        175.0,
+        181.0,
+        146.0,
+        195.0,
+        242.0,
+        218.0,
+        237.0,
+        172.0,
+        182.0,
+        208.0,
+        152.0
+      ],
+      "backtest_dates": [
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          186.0,
+          187.0,
+          178.0,
+          177.0,
+          236.0
+        ],
+        "moving_average_3m": [
+          218.3,
+          218.3,
+          218.3,
+          218.3,
+          218.3
+        ],
+        "exponential_smoothing": [
+          207.1,
+          208.4,
+          209.7,
+          211.1,
+          212.4
+        ],
+        "sarima": [
+          198.8,
+          194.8,
+          193.9,
+          193.7,
+          193.7
+        ]
+      },
+      "forecast_dates": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10"
+      ],
+      "forecast_demand": [
+        182.7,
+        195.1,
+        195.1,
+        202.1,
+        192.7,
+        183.6
+      ],
+      "forecast_lower_80": [
+        143.9,
+        155.0,
+        154.8,
+        161.8,
+        152.4,
+        143.3
+      ],
+      "forecast_upper_80": [
+        221.5,
+        235.2,
+        235.4,
+        242.4,
+        233.0,
+        223.9
+      ],
+      "recent_6m_avg": 194.8,
+      "prior_6m_avg": 191.7,
+      "recent_trend_pct": 1.65,
+      "forecast_vs_recent_pct": -1.51,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.895
+        },
+        {
+          "month": 2,
+          "index": 0.888
+        },
+        {
+          "month": 3,
+          "index": 0.988
+        },
+        {
+          "month": 4,
+          "index": 0.946
+        },
+        {
+          "month": 5,
+          "index": 1.162
+        },
+        {
+          "month": 6,
+          "index": 0.971
+        },
+        {
+          "month": 7,
+          "index": 0.963
+        },
+        {
+          "month": 8,
+          "index": 0.919
+        },
+        {
+          "month": 9,
+          "index": 0.984
+        },
+        {
+          "month": 10,
+          "index": 1.199
+        },
+        {
+          "month": 11,
+          "index": 1.12
+        },
+        {
+          "month": 12,
+          "index": 1.107
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Golf Balls": {
+      "series": "Golf Balls",
+      "history_months": 28,
+      "zero_demand_months": 0,
+      "best_model": "seasonal_naive",
+      "validation_window_months": 5,
+      "leaderboard": [
+        {
+          "model": "seasonal_naive",
+          "mae": 23.0,
+          "rmse": 26.8,
+          "wape_pct": 15.67,
+          "mape_pct": 19.28
+        },
+        {
+          "model": "sarima",
+          "mae": 26.62,
+          "rmse": 34.04,
+          "wape_pct": 18.13,
+          "mape_pct": 22.73
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 26.94,
+          "rmse": 32.54,
+          "wape_pct": 18.35,
+          "mape_pct": 21.34
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 27.8,
+          "rmse": 35.32,
+          "wape_pct": 18.94,
+          "mape_pct": 24.27
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "historical_demand": [
+        148.0,
+        122.0,
+        223.0,
+        178.0,
+        201.0,
+        127.0,
+        139.0,
+        182.0,
+        150.0,
+        202.0,
+        167.0,
+        178.0,
+        182.0,
+        173.0,
+        101.0,
+        129.0,
+        144.0,
+        158.0,
+        160.0,
+        115.0,
+        199.0,
+        134.0,
+        138.0,
+        185.0,
+        173.0,
+        151.0,
+        137.0,
+        88.0
+      ],
+      "backtest_dates": [
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          178.0,
+          182.0,
+          173.0,
+          101.0,
+          129.0
+        ],
+        "moving_average_3m": [
+          157.0,
+          157.0,
+          157.0,
+          157.0,
+          157.0
+        ],
+        "exponential_smoothing": [
+          144.6,
+          143.4,
+          142.3,
+          141.1,
+          139.9
+        ],
+        "sarima": [
+          152.6,
+          151.8,
+          151.8,
+          151.8,
+          151.8
+        ]
+      },
+      "forecast_dates": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10"
+      ],
+      "forecast_demand": [
+        144.0,
+        158.0,
+        160.0,
+        115.0,
+        199.0,
+        134.0
+      ],
+      "forecast_lower_80": [
+        88.3,
+        79.3,
+        63.6,
+        3.6,
+        74.5,
+        0.0
+      ],
+      "forecast_upper_80": [
+        199.7,
+        236.7,
+        256.4,
+        226.4,
+        323.5,
+        270.4
+      ],
+      "recent_6m_avg": 145.3,
+      "prior_6m_avg": 151.7,
+      "recent_trend_pct": -4.18,
+      "forecast_vs_recent_pct": 4.36,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.071
+        },
+        {
+          "month": 2,
+          "index": 0.95
+        },
+        {
+          "month": 3,
+          "index": 0.981
+        },
+        {
+          "month": 4,
+          "index": 0.841
+        },
+        {
+          "month": 5,
+          "index": 1.102
+        },
+        {
+          "month": 6,
+          "index": 0.91
+        },
+        {
+          "month": 7,
+          "index": 0.955
+        },
+        {
+          "month": 8,
+          "index": 0.948
+        },
+        {
+          "month": 9,
+          "index": 1.115
+        },
+        {
+          "month": 10,
+          "index": 1.073
+        },
+        {
+          "month": 11,
+          "index": 0.974
+        },
+        {
+          "month": 12,
+          "index": 1.159
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Girls' Apparel": {
+      "series": "Girls' Apparel",
+      "history_months": 28,
+      "zero_demand_months": 0,
+      "best_model": "moving_average_3m",
+      "validation_window_months": 5,
+      "leaderboard": [
+        {
+          "model": "moving_average_3m",
+          "mae": 13.4,
+          "rmse": 18.08,
+          "wape_pct": 11.94,
+          "mape_pct": 13.44
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 16.14,
+          "rmse": 21.46,
+          "wape_pct": 14.39,
+          "mape_pct": 17.04
+        },
+        {
+          "model": "sarima",
+          "mae": 18.91,
+          "rmse": 23.98,
+          "wape_pct": 16.86,
+          "mape_pct": 19.85
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 23.6,
+          "rmse": 28.67,
+          "wape_pct": 21.03,
+          "mape_pct": 20.96
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "historical_demand": [
+        122.0,
+        144.0,
+        148.0,
+        141.0,
+        136.0,
+        150.0,
+        133.0,
+        129.0,
+        115.0,
+        163.0,
+        106.0,
+        132.0,
+        88.0,
+        159.0,
+        157.0,
+        135.0,
+        139.0,
+        137.0,
+        140.0,
+        138.0,
+        112.0,
+        134.0,
+        96.0,
+        136.0,
+        81.0,
+        121.0,
+        112.0,
+        111.0
+      ],
+      "backtest_dates": [
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          132.0,
+          88.0,
+          159.0,
+          157.0,
+          135.0
+        ],
+        "moving_average_3m": [
+          114.0,
+          114.0,
+          114.0,
+          114.0,
+          114.0
+        ],
+        "exponential_smoothing": [
+          125.3,
+          124.7,
+          124.1,
+          123.4,
+          122.8
+        ],
+        "sarima": [
+          138.9,
+          127.1,
+          130.4,
+          129.5,
+          129.7
+        ]
+      },
+      "forecast_dates": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10"
+      ],
+      "forecast_demand": [
+        114.7,
+        114.7,
+        114.7,
+        114.7,
+        114.7,
+        114.7
+      ],
+      "forecast_lower_80": [
+        91.0,
+        91.0,
+        91.0,
+        91.0,
+        91.0,
+        91.0
+      ],
+      "forecast_upper_80": [
+        138.4,
+        138.4,
+        138.4,
+        138.4,
+        138.4,
+        138.4
+      ],
+      "recent_6m_avg": 109.5,
+      "prior_6m_avg": 133.3,
+      "recent_trend_pct": -17.88,
+      "forecast_vs_recent_pct": 4.72,
+      "planning_flag": "Stable Demand \u2014 Maintain Replenishment Cadence",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.751
+        },
+        {
+          "month": 2,
+          "index": 1.095
+        },
+        {
+          "month": 3,
+          "index": 1.077
+        },
+        {
+          "month": 4,
+          "index": 0.999
+        },
+        {
+          "month": 5,
+          "index": 1.065
+        },
+        {
+          "month": 6,
+          "index": 1.111
+        },
+        {
+          "month": 7,
+          "index": 1.057
+        },
+        {
+          "month": 8,
+          "index": 1.034
+        },
+        {
+          "month": 9,
+          "index": 0.879
+        },
+        {
+          "month": 10,
+          "index": 1.15
+        },
+        {
+          "month": 11,
+          "index": 0.782
+        },
+        {
+          "month": 12,
+          "index": 1.038
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Golf Gloves": {
+      "series": "Golf Gloves",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "exponential_smoothing",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "exponential_smoothing",
+          "mae": 18.16,
+          "rmse": 22.02,
+          "wape_pct": 25.39,
+          "mape_pct": 28.08
+        },
+        {
+          "model": "moving_average_3m",
+          "mae": 19.94,
+          "rmse": 23.55,
+          "wape_pct": 27.89,
+          "mape_pct": 32.96
+        },
+        {
+          "model": "sarima",
+          "mae": 20.7,
+          "rmse": 25.94,
+          "wape_pct": 28.95,
+          "mape_pct": 33.37
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 22.0,
+          "rmse": 24.3,
+          "wape_pct": 30.77,
+          "mape_pct": 34.12
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        94.0,
+        86.0,
+        104.0,
+        99.0,
+        146.0,
+        93.0,
+        91.0,
+        66.0,
+        77.0,
+        87.0,
+        145.0,
+        88.0,
+        70.0,
+        74.0,
+        96.0,
+        83.0,
+        116.0,
+        83.0,
+        88.0,
+        104.0,
+        51.0,
+        102.0,
+        111.0,
+        106.0,
+        74.0,
+        77.0,
+        121.0,
+        77.0,
+        93.0,
+        65.0,
+        48.0,
+        77.0,
+        69.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          83.0,
+          116.0,
+          83.0,
+          88.0,
+          104.0,
+          51.0
+        ],
+        "moving_average_3m": [
+          90.7,
+          90.7,
+          90.7,
+          90.7,
+          90.7,
+          90.7
+        ],
+        "exponential_smoothing": [
+          85.9,
+          125.9,
+          82.9,
+          84.4,
+          79.9,
+          58.9
+        ],
+        "sarima": [
+          76.6,
+          117.9,
+          85.3,
+          97.3,
+          100.1,
+          75.1
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        82.5,
+        116.0,
+        85.0,
+        63.4,
+        63.1,
+        91.1
+      ],
+      "forecast_lower_80": [
+        67.3,
+        94.4,
+        58.6,
+        32.9,
+        28.9,
+        53.7
+      ],
+      "forecast_upper_80": [
+        97.8,
+        137.6,
+        111.5,
+        93.9,
+        97.2,
+        128.4
+      ],
+      "recent_6m_avg": 71.5,
+      "prior_6m_avg": 98.5,
+      "recent_trend_pct": -27.41,
+      "forecast_vs_recent_pct": 16.8,
+      "planning_flag": "Increasing Demand \u2014 Review Safety Stock",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 0.884
+        },
+        {
+          "month": 2,
+          "index": 0.88
+        },
+        {
+          "month": 3,
+          "index": 1.193
+        },
+        {
+          "month": 4,
+          "index": 0.962
+        },
+        {
+          "month": 5,
+          "index": 1.319
+        },
+        {
+          "month": 6,
+          "index": 0.895
+        },
+        {
+          "month": 7,
+          "index": 0.843
+        },
+        {
+          "month": 8,
+          "index": 0.918
+        },
+        {
+          "month": 9,
+          "index": 0.732
+        },
+        {
+          "month": 10,
+          "index": 1.053
+        },
+        {
+          "month": 11,
+          "index": 1.427
+        },
+        {
+          "month": 12,
+          "index": 1.081
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    },
+    "Trade-In": {
+      "series": "Trade-In",
+      "history_months": 33,
+      "zero_demand_months": 0,
+      "best_model": "moving_average_3m",
+      "validation_window_months": 6,
+      "leaderboard": [
+        {
+          "model": "moving_average_3m",
+          "mae": 59.33,
+          "rmse": 64.97,
+          "wape_pct": 225.32,
+          "mape_pct": 658.44
+        },
+        {
+          "model": "sarima",
+          "mae": 61.91,
+          "rmse": 67.34,
+          "wape_pct": 235.09,
+          "mape_pct": 686.66
+        },
+        {
+          "model": "exponential_smoothing",
+          "mae": 64.94,
+          "rmse": 68.78,
+          "wape_pct": 246.6,
+          "mape_pct": 659.67
+        },
+        {
+          "model": "seasonal_naive",
+          "mae": 78.33,
+          "rmse": 82.93,
+          "wape_pct": 297.47,
+          "mape_pct": 829.8
+        }
+      ],
+      "historical_dates": [
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "historical_demand": [
+        133.0,
+        75.0,
+        127.0,
+        112.0,
+        94.0,
+        84.0,
+        111.0,
+        96.0,
+        68.0,
+        80.0,
+        106.0,
+        103.0,
+        95.0,
+        90.0,
+        135.0,
+        119.0,
+        99.0,
+        69.0,
+        122.0,
+        103.0,
+        116.0,
+        103.0,
+        77.0,
+        92.0,
+        92.0,
+        68.0,
+        95.0,
+        87.0,
+        18.0,
+        9.0,
+        15.0,
+        25.0,
+        4.0
+      ],
+      "backtest_dates": [
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09"
+      ],
+      "backtest_predictions": {
+        "seasonal_naive": [
+          119.0,
+          99.0,
+          69.0,
+          122.0,
+          103.0,
+          116.0
+        ],
+        "moving_average_3m": [
+          85.0,
+          85.0,
+          85.0,
+          85.0,
+          85.0,
+          85.0
+        ],
+        "exponential_smoothing": [
+          107.4,
+          88.4,
+          68.4,
+          108.4,
+          91.4,
+          83.9
+        ],
+        "sarima": [
+          94.0,
+          85.6,
+          71.8,
+          96.6,
+          87.7,
+          93.8
+        ]
+      },
+      "forecast_dates": [
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03"
+      ],
+      "forecast_demand": [
+        14.7,
+        14.7,
+        14.7,
+        14.7,
+        14.7,
+        14.7
+      ],
+      "forecast_lower_80": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_upper_80": [
+        62.6,
+        62.6,
+        62.6,
+        62.6,
+        62.6,
+        62.6
+      ],
+      "recent_6m_avg": 26.3,
+      "prior_6m_avg": 87.8,
+      "recent_trend_pct": -70.02,
+      "forecast_vs_recent_pct": -44.3,
+      "planning_flag": "Declining Demand \u2014 Monitor Overstock Risk",
+      "seasonality_index": [
+        {
+          "month": 1,
+          "index": 1.247
+        },
+        {
+          "month": 2,
+          "index": 0.908
+        },
+        {
+          "month": 3,
+          "index": 1.392
+        },
+        {
+          "month": 4,
+          "index": 1.24
+        },
+        {
+          "month": 5,
+          "index": 0.822
+        },
+        {
+          "month": 6,
+          "index": 0.631
+        },
+        {
+          "month": 7,
+          "index": 0.967
+        },
+        {
+          "month": 8,
+          "index": 0.873
+        },
+        {
+          "month": 9,
+          "index": 0.733
+        },
+        {
+          "month": 10,
+          "index": 1.07
+        },
+        {
+          "month": 11,
+          "index": 1.07
+        },
+        {
+          "month": 12,
+          "index": 1.14
+        }
+      ],
+      "regime_shift_note": "Category experienced an Oct 2017 assortment drop/retirement; model evaluated on continuous pre-Oct 2017 baseline (Jan 2015\u2013Sep 2017)."
+    }
+  },
+  "excluded_short_history_categories": [
+    {
+      "category_name": "Strength Training",
+      "active_months": 7
+    },
+    {
+      "category_name": "Kids' Golf Clubs",
+      "active_months": 7
+    },
+    {
+      "category_name": "Women's Golf Clubs",
+      "active_months": 6
+    },
+    {
+      "category_name": "Soccer",
+      "active_months": 6
+    },
+    {
+      "category_name": "As Seen on TV!",
+      "active_months": 6
+    },
+    {
+      "category_name": "Men's Golf Clubs",
+      "active_months": 6
+    },
+    {
+      "category_name": "Golf Bags & Carts",
+      "active_months": 5
+    },
+    {
+      "category_name": "Consumer Electronics",
+      "active_months": 3
+    },
+    {
+      "category_name": "DVDs",
+      "active_months": 3
+    },
+    {
+      "category_name": "Pet Supplies",
+      "active_months": 3
+    },
+    {
+      "category_name": "Crafts",
+      "active_months": 2
+    },
+    {
+      "category_name": "Computers",
+      "active_months": 2
+    },
+    {
+      "category_name": "Children's Clothing",
+      "active_months": 2
+    },
+    {
+      "category_name": "Baby",
+      "active_months": 2
+    },
+    {
+      "category_name": "Books",
+      "active_months": 2
+    },
+    {
+      "category_name": "Basketball",
+      "active_months": 2
+    },
+    {
+      "category_name": "CDs",
+      "active_months": 2
+    },
+    {
+      "category_name": "Cameras",
+      "active_months": 2
+    },
+    {
+      "category_name": "Men's Clothing",
+      "active_months": 2
+    },
+    {
+      "category_name": "Health and Beauty",
+      "active_months": 2
+    },
+    {
+      "category_name": "Garden",
+      "active_months": 2
+    },
+    {
+      "category_name": "Music",
+      "active_months": 2
+    },
+    {
+      "category_name": "Sporting Goods",
+      "active_months": 2
+    },
+    {
+      "category_name": "Toys",
+      "active_months": 2
+    },
+    {
+      "category_name": "Video Games",
+      "active_months": 2
+    },
+    {
+      "category_name": "Women's Clothing",
+      "active_months": 2
+    }
+  ],
+  "eligible_category_count": 24,
+  "excluded_category_count": 26
+}

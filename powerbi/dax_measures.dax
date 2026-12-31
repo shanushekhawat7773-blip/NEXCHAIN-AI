@@ -1,0 +1,76 @@
+// NEXCHAIN AI — Power BI DAX Measures
+// Ensure exact KPI parity with SQL analytical views and Streamlit executive dashboard.
+
+Total Order Items =
+COUNTROWS ( fact_order_items )
+
+Total Unique Orders =
+DISTINCTCOUNT ( fact_order_items[order_id] )
+
+Gross Sales =
+SUM ( fact_order_items[gross_sales] )
+
+Total Discount =
+SUM ( fact_order_items[discount_amount] )
+
+Net Revenue =
+SUM ( fact_order_items[net_sales] )
+
+Total Profit =
+SUM ( fact_order_items[order_profit] )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Net Revenue], 0 ) * 100
+
+Average Order Value =
+DIVIDE ( [Net Revenue], [Total Unique Orders], 0 )
+
+Late Delivery Rate (All Rows) % =
+DIVIDE (
+    SUM ( fact_order_items[late_delivery_risk] ),
+    [Total Order Items],
+    0
+) * 100
+
+Active Order Items =
+CALCULATE (
+    COUNTROWS ( fact_order_items ),
+    fact_order_items[is_canceled_or_fraud] = 0
+)
+
+Active Late Delivery Rate % =
+DIVIDE (
+    CALCULATE (
+        SUM ( fact_order_items[late_delivery_risk] ),
+        fact_order_items[is_canceled_or_fraud] = 0
+    ),
+    [Active Order Items],
+    0
+) * 100
+
+On-Time Delivery Rate (Active) % =
+100 - [Active Late Delivery Rate %]
+
+Avg Delivery Days =
+AVERAGE ( fact_order_items[days_for_shipping_real] )
+
+Avg Scheduled Days =
+AVERAGE ( fact_order_items[days_for_shipment_scheduled] )
+
+Avg Shipping Delay (Days) =
+AVERAGE ( fact_order_items[shipping_delay_days] )
+
+Loss-Making Items =
+CALCULATE (
+    COUNTROWS ( fact_order_items ),
+    fact_order_items[order_profit] < 0
+)
+
+Loss-Making Item % =
+DIVIDE ( [Loss-Making Items], [Total Order Items], 0 ) * 100
+
+Total Identified Loss =
+CALCULATE (
+    SUM ( fact_order_items[order_profit] ),
+    fact_order_items[order_profit] < 0
+)
